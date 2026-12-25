@@ -48,7 +48,7 @@ export default function BlogPage(): React.JSX.Element {
   return (
      <>
     <BlogArchiveJsonLd currentPage={1} />
-    <BlogArchive currentPage={1} />;
+    <BlogArchive currentPage={1} />
      </>
   );
 }

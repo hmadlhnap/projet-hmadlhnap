@@ -14,7 +14,9 @@ import {
 } from "lucide-react";
 
 import TourCard from "@/components/sections/tour/TourCard";
-import { getSharedTours} from "@/lib/tours";
+import { getSharedTours } from "@/lib/tours";
+import FaqList from "@/components/ui/FaqList";
+import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
 
 const benefits = [
@@ -76,9 +78,98 @@ const steps = [
 ];
 
 
+const PAGE_DESCRIPTION =
+  "Shared group tours in Morocco from Marrakech and Fes: 2 to 4-day Sahara desert trips with shared transport, a driver, a desert camp, breakfasts and dinners.";
+
+const INCLUDED = [
+  "Shared pickup from a meeting point in Marrakech or Fes",
+  "Shared air-conditioned transport with a professional driver",
+  "Camel trek in the Merzouga dunes",
+  "One night in a desert camp near Erg Chebbi",
+  "Dinner and breakfast on the nights of the tour",
+  "Hotel nights on the 3 and 4-day tours",
+];
+
+const ROUTES = [
+  {
+    route: "Marrakech to Merzouga and back",
+    length: "2 days",
+    href: "/tours/2-day-desert-tour-from-marrakech-shared",
+    bestFor: "Little time, one night in the desert",
+  },
+  {
+    route: "Marrakech to Merzouga and back",
+    length: "3 days",
+    href: "/tours/3-day-sahara-desert-tour-from-marrakech-shared-group",
+    bestFor: "A first Sahara trip with Ait Ben Haddou and Todra Gorge",
+  },
+  {
+    route: "Marrakech to Merzouga and back",
+    length: "4 days",
+    href: "/tours/4-day-desert-tour-from-marrakech-shared",
+    bestFor: "The same route at an easier pace",
+  },
+  {
+    route: "Marrakech to Fes",
+    length: "3 days",
+    href: "/tours/3-days-desert-tour-from-marrakech-to-fes-shared",
+    bestFor: "Continuing your trip in Fes",
+  },
+  {
+    route: "Marrakech to Fes",
+    length: "4 days",
+    href: "/tours/marrakech-to-fes-desert-tour-4-days-shared",
+    bestFor: "Ending in Fes with more time in Merzouga",
+  },
+  {
+    route: "Fes to Marrakech",
+    length: "3 days",
+    href: "/tours/3-day-sahara-desert-tour-morocco-shared-tour",
+    bestFor: "Starting in Fes and finishing in Marrakech",
+  },
+];
+
+const FAQS = [
+  {
+    question: "What is a shared group tour?",
+    answer:
+      "It is a tour you join with other travelers. You share the vehicle, the driver and the itinerary, and the price is per person. Departure times and stops are fixed for the whole group.",
+  },
+  {
+    question: "Where do the shared tours start?",
+    answer:
+      "Most shared tours start in Marrakech. One 3-day desert tour starts in Fes and ends in Marrakech. You receive the meeting point and pickup time when your booking is confirmed.",
+  },
+  {
+    question: "How many people are in the group?",
+    answer:
+      "The group size depends on the bookings for your date and the vehicle used. Ask us before you book if you want to know the expected number.",
+  },
+  {
+    question: "What is included in a shared desert tour?",
+    answer:
+      "Shared air-conditioned transport, a professional driver, a camel trek in Merzouga, one night in a desert camp, and dinner and breakfast on the nights of the tour. The 3 and 4-day tours also include hotel nights on the way.",
+  },
+  {
+    question: "Can I join a shared tour alone?",
+    answer:
+      "Yes. Shared tours suit solo travelers well, because you pay per person and meet other people on the road.",
+  },
+  {
+    question: "Can a shared tour finish in Fes?",
+    answer:
+      "Yes. The 3-day and 4-day shared tours from Marrakech to Fes cross the desert and drop you in Fes, so you do not need to drive back to Marrakech.",
+  },
+  {
+    question: "Should I choose a shared or a private tour?",
+    answer:
+      "Choose a shared tour if you want a lower price and like to meet other travelers. Choose a private tour if you want your own vehicle, your own pace and the freedom to change the stops.",
+  },
+];
+
 export const metadata: Metadata = {
   title: "Shared Group Tours in Morocco | Tours from Marrakech",
-  description:"Explore shared group tours in Morocco from Marrakech with scheduled departures, comfortable transport, desert routes and multi-day itineraries at great value.",
+  description: PAGE_DESCRIPTION,
 
   keywords: [
     "shared group tours Morocco",
@@ -120,7 +211,7 @@ export const metadata: Metadata = {
     title: "Shared Group Tours in Morocco | Tours from Marrakech",
 
     description:
-      "Travel across Morocco on shared group tours from Marrakech with scheduled departures, comfortable transport and carefully planned itineraries.",
+      "Travel across Morocco on shared group tours from Marrakech and Fes with scheduled departures, comfortable transport and carefully planned itineraries.",
 
     images: [
       {
@@ -147,6 +238,16 @@ export default async function SharedGroupPage() {
 
   return (
     <section className="bg-background">
+      <ListPageJsonLd
+        path="/shared-group-tours"
+        name="Shared Group Tours in Morocco"
+        description={PAGE_DESCRIPTION}
+        items={tours.map((tour) => ({
+          name: tour.title,
+          path: `/tours/${tour.slug}`,
+        }))}
+        faqs={FAQS}
+      />
       <section className="bg-background py-8 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
@@ -160,14 +261,14 @@ export default async function SharedGroupPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg">
-              Travel across Morocco with a small group, shared transport and a
-              carefully planned itinerary. Meet other travelers on desert tours,
-              mountain routes and cultural experiences from Marrakech.
+              Join other travelers on a 2, 3 or 4-day Sahara desert tour from
+              Marrakech or Fes. You share the transport and the driver, pay per
+              person, and sleep in a desert camp in Merzouga.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
-                href="/destinations"
+                href="#shared-tours"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
               >
                 View Tours
@@ -193,8 +294,8 @@ export default async function SharedGroupPage() {
             </h2>
 
             <p className="mt-4 text-base leading-7 text-text-secondary">
-              Join scheduled departures from Marrakech and travel with other
-              guests following the same route and itinerary.
+              Join scheduled departures from Marrakech or Fes and travel with
+              other guests following the same route and itinerary.
             </p>
           </div>
 
@@ -211,7 +312,7 @@ export default async function SharedGroupPage() {
                   href="/destinations"
                   className="inline-flex items-center gap-2 rounded-lg border border-primary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
                 >
-                  View All Tours
+                  View Private Tours
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               </div>
@@ -223,6 +324,70 @@ export default async function SharedGroupPage() {
               </p>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center text-3xl font-bold text-heading sm:text-4xl">
+            Which Shared Tour Should You Choose?
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-7 text-text-secondary">
+            All our shared tours go to the Merzouga dunes. The difference is how
+            many days you have and where you want to finish.
+          </p>
+
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {ROUTES.map((item) => (
+              <li
+                key={item.href}
+                className="rounded-xl border border-border bg-card p-5"
+              >
+                <Link
+                  href={item.href}
+                  prefetch={false}
+                  className="font-semibold text-primary hover:text-primary-hover"
+                >
+                  {item.length}: {item.route}
+                </Link>
+                <p className="mt-1 text-sm leading-6 text-text-secondary">
+                  {item.bestFor}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-12 text-center text-3xl font-bold text-heading sm:text-4xl">
+            What Is Included
+          </h2>
+
+          <ul className="mx-auto mt-6 max-w-3xl list-disc space-y-2 pl-6 text-base leading-7 text-text-secondary">
+            {INCLUDED.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-text-secondary">
+            Each tour page shows the full day-by-day plan and exactly what is
+            included. If you prefer your own vehicle and your own pace, see our{" "}
+            <Link
+              href="/destinations"
+              prefetch={false}
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              private Morocco tours
+            </Link>
+            . Not sure which desert trip fits you? Read our guide to the{" "}
+            <Link
+              href="/blog/best-desert-tours-from-marrakech-which-one-should-you-choose"
+              prefetch={false}
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              best desert tours from Marrakech
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -319,6 +484,8 @@ export default async function SharedGroupPage() {
           </div>
         </div>
       </section>
+
+      <FaqList title="Shared Group Tours: Questions and Answers" faqs={FAQS} />
     </section>
   );
 }

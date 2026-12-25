@@ -15,7 +15,7 @@ export default function ActivityCard({ activity }: ActivityCardProps) {
      
 
       <Link
-        href={`/activities/${activity.slug}`}
+        href={`/activities/${activity.slug}`} prefetch={false}
         aria-label={`View ${activity.title}`}
         className="block"
       >
@@ -48,7 +48,7 @@ export default function ActivityCard({ activity }: ActivityCardProps) {
         </div>
 
         {/* Title */}
-        <Link href={`/activities/${activity.slug}`}>
+        <Link href={`/activities/${activity.slug}`} prefetch={false}>
           <h3 className="text-2xl font-bold leading-tight text-heading transition-colors group-hover:text-primary">
             {activity.title}
           </h3>
@@ -61,7 +61,7 @@ export default function ActivityCard({ activity }: ActivityCardProps) {
 
         {/* CTA */}
         <Link
-          href={`/activities/${activity.slug}`}
+          href={`/activities/${activity.slug}`} prefetch={false}
           aria-label={`Explore ${activity.title}`}
           className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-heading"
         >

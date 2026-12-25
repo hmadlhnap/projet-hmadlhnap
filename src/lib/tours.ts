@@ -1,4 +1,5 @@
 import "server-only";
+import { fetchWordPress } from "@/lib/wordpress-fetch";
 
 export interface WordPressRendered {
   rendered: string;
@@ -367,7 +368,7 @@ async function fetchTourCards(
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: REQUEST_HEADERS,
 
       next: {
@@ -385,14 +386,14 @@ async function fetchTourCards(
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return [];
+      throw new Error("Unexpected WordPress response");
     }
 
     return result.map(mapTourCard);
   } catch (error) {
     console.error("Unable to fetch tours:", error);
 
-    return [];
+    throw error;
   }
 }
 
@@ -421,7 +422,7 @@ async function getTermBySlug(
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: REQUEST_HEADERS,
       next: {
         revalidate: TAXONOMIES_REVALIDATE_SECONDS,
@@ -441,7 +442,7 @@ async function getTermBySlug(
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return null;
+      throw new Error("Unexpected WordPress response");
     }
 
     const terms = result as TourTerm[];
@@ -453,7 +454,7 @@ async function getTermBySlug(
       error instanceof Error ? error.message : error,
     );
 
-    return null;
+    throw error;
   }
 }
 
@@ -475,7 +476,7 @@ async function getTaxonomyTerms(taxonomyRestBase: string): Promise<TourTerm[]> {
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: REQUEST_HEADERS,
 
       next: {
@@ -496,7 +497,7 @@ async function getTaxonomyTerms(taxonomyRestBase: string): Promise<TourTerm[]> {
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return [];
+      throw new Error("Unexpected WordPress response");
     }
 
     return result as TourTerm[];
@@ -506,7 +507,7 @@ async function getTaxonomyTerms(taxonomyRestBase: string): Promise<TourTerm[]> {
       error instanceof Error ? error.message : error,
     );
 
-    return [];
+    throw error;
   }
 }
 
@@ -534,7 +535,7 @@ export async function getDetailsTour(
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: REQUEST_HEADERS,
       next: {
         revalidate: TOURS_REVALIDATE_SECONDS,
@@ -554,7 +555,7 @@ export async function getDetailsTour(
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return null;
+      throw new Error("Unexpected WordPress response");
     }
 
     return (result[0] as WordPressTour | undefined) ?? null;
@@ -564,7 +565,7 @@ export async function getDetailsTour(
       error instanceof Error ? error.message : error,
     );
 
-    return null;
+    throw error;
   }
 }
 
@@ -572,13 +573,18 @@ export async function getDetailsTour(
    3. GET ALL TOUR SLUGS
 ========================================================= */
 
-export async function getTourSlugs(): Promise<string[]> {
+export interface SitemapEntry {
+  slug: string;
+  lastModified?: string;
+}
+
+export async function getTourSitemapEntries(): Promise<SitemapEntry[]> {
   const url = createTourUrl({
     status: "publish",
     per_page: String(MAX_TOURS),
     orderby: "date",
     order: "desc",
-    _fields: "slug",
+    _fields: "slug,modified_gmt",
   });
 
   if (!url) {
@@ -586,7 +592,7 @@ export async function getTourSlugs(): Promise<string[]> {
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: REQUEST_HEADERS,
       next: {
         revalidate: TOURS_REVALIDATE_SECONDS,
@@ -602,24 +608,29 @@ export async function getTourSlugs(): Promise<string[]> {
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return [];
+      throw new Error("Unexpected WordPress response");
     }
 
-    return Array.from(
-      new Set(
-        (result as Array<{ slug?: string }>)
-          .map((tour) => tour.slug?.trim() ?? "")
-          .filter(Boolean),
-      ),
-    );
+    return (result as Array<{ slug?: string; modified_gmt?: string }>)
+      .map((tour) => ({
+        slug: tour.slug?.trim() ?? "",
+        lastModified: tour.modified_gmt ? `${tour.modified_gmt}Z` : undefined,
+      }))
+      .filter((entry) => entry.slug);
   } catch (error) {
     console.error(
       "Tour slugs fetching error:",
       error instanceof Error ? error.message : error,
     );
 
-    return [];
+    throw error;
   }
+}
+
+export async function getTourSlugs(): Promise<string[]> {
+  const entries = await getTourSitemapEntries();
+
+  return Array.from(new Set(entries.map((entry) => entry.slug)));
 }
 
 /* =========================================================
@@ -772,7 +783,7 @@ export async function getToursGroupedByDeparture(): Promise<ToursByDepartureGrou
       return [];
     }
 
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: REQUEST_HEADERS,
 
       next: {
@@ -795,7 +806,7 @@ export async function getToursGroupedByDeparture(): Promise<ToursByDepartureGrou
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return [];
+      throw new Error("Unexpected WordPress response");
     }
 
     const tours = result as WordPressTour[];
@@ -820,6 +831,6 @@ export async function getToursGroupedByDeparture(): Promise<ToursByDepartureGrou
       error instanceof Error ? error.message : error,
     );
 
-    return [];
+    throw error;
   }
 }

@@ -18,7 +18,7 @@ export default function TourCard({ tour }: TourCardProps) {
     <article className="group overflow-hidden rounded-[6px] border border-border bg-card">
       {/* IMAGE */}
       <Link
-        href={`/tours/${tour.slug}`}
+        href={`/tours/${tour.slug}`} prefetch={false}
         aria-label={`View ${tour.title}`}
         className="block"
       >
@@ -49,7 +49,7 @@ export default function TourCard({ tour }: TourCardProps) {
         </div>
 
         {/* TITLE */}
-        <Link href={`/tours/${tour.slug}`}>
+        <Link href={`/tours/${tour.slug}`} prefetch={false}>
           <h3 className="mt-3 line-clamp-2 text-2xl font-bold leading-[1.1] text-heading transition-colors group-hover:text-primary">
             {tour.title}
           </h3>
@@ -115,7 +115,7 @@ export default function TourCard({ tour }: TourCardProps) {
           </div>
 
           <Link
-            href={`/tours/${tour.slug}`}
+            href={`/tours/${tour.slug}`} prefetch={false}
             aria-label={`View ${tour.title}`}
             className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
           >

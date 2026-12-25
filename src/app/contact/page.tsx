@@ -127,7 +127,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: "Contact Marrakech Package | Plan Your Morocco Tour Today",
   description:
-    "Contact Marrakech Package to plan your private Morocco tour, shared group trip, or custom desert itinerary. WhatsApp our local Marrakech team — fast replies, 7 days a week.",
+    "Contact Marrakech Package on WhatsApp, by phone or email. Tell us your dates and ideas, and our local team will plan your Morocco tour with you.",
   keywords: [
     "contact Marrakech tours",
     "Morocco travel agency",

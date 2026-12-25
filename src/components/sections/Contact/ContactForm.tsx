@@ -9,6 +9,7 @@ interface ContactFormData {
   email: string;
   whatsapp: string;
   message: string;
+  website: string;
 }
 
 const INITIAL_FORM: ContactFormData = {
@@ -16,6 +17,7 @@ const INITIAL_FORM: ContactFormData = {
   email: "",
   whatsapp: "",
   message: "",
+  website: "",
 };
 
 export default function ContactForm(): React.JSX.Element {
@@ -132,6 +134,21 @@ export default function ContactForm(): React.JSX.Element {
               className={`${inputClass} h-full min-h-[120px] flex-1 resize-y`}
             />
           </Field>
+        </div>
+
+        {/* Hidden field: people leave it empty, spam robots fill it in */}
+        <div className="hidden" aria-hidden="true">
+          <label>
+            Website
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.website}
+              onChange={(event) => updateField("website", event.target.value)}
+            />
+          </label>
         </div>
 
         <button

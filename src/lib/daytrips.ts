@@ -1,4 +1,5 @@
 import "server-only";
+import { fetchWordPress } from "@/lib/wordpress-fetch";
 
 export interface WordPressRendered {
   rendered: string;
@@ -177,7 +178,7 @@ export async function getCarteDayTrip(limit = 12): Promise<DayTripCard[]> {
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: {
         Accept: "application/json",
         "User-Agent": "MarrakechPackage/1.0 (+https://marrakechpackage.com)",
@@ -198,7 +199,7 @@ export async function getCarteDayTrip(limit = 12): Promise<DayTripCard[]> {
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return [];
+      throw new Error("Unexpected WordPress response");
     }
 
     const dayTrips = result as WordPressDayTrip[];
@@ -228,7 +229,7 @@ export async function getCarteDayTrip(limit = 12): Promise<DayTripCard[]> {
       error instanceof Error ? error.message : error,
     );
 
-    return [];
+    throw error;
   }
 }
 
@@ -256,7 +257,7 @@ export async function getDetailsDayTrip(
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: {
         Accept: "application/json",
         "User-Agent": "MarrakechPackage/1.0 (+https://marrakechpackage.com)",
@@ -277,7 +278,7 @@ export async function getDetailsDayTrip(
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return null;
+      throw new Error("Unexpected WordPress response");
     }
 
     return (result[0] as WordPressDayTrip | undefined) ?? null;
@@ -287,7 +288,7 @@ export async function getDetailsDayTrip(
       error instanceof Error ? error.message : error,
     );
 
-    return null;
+    throw error;
   }
 }
 
@@ -295,13 +296,15 @@ export async function getDetailsDayTrip(
    3. GET ALL DAY TRIP SLUGS
 ========================================================= */
 
-export async function getDayTripSlugs(): Promise<string[]> {
+export async function getDayTripSitemapEntries(): Promise<
+  Array<{ slug: string; lastModified?: string }>
+> {
   const url = createDayTripUrl({
     status: "publish",
     per_page: "100",
     orderby: "date",
     order: "desc",
-    _fields: "slug",
+    _fields: "slug,modified_gmt",
   });
 
   if (!url) {
@@ -309,7 +312,7 @@ export async function getDayTripSlugs(): Promise<string[]> {
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       headers: {
         Accept: "application/json",
         "User-Agent": "MarrakechPackage/1.0 (+https://marrakechpackage.com)",
@@ -331,26 +334,38 @@ export async function getDayTripSlugs(): Promise<string[]> {
     const result: unknown = await response.json();
 
     if (!Array.isArray(result)) {
-      return [];
+      throw new Error("Unexpected WordPress response");
     }
 
     const dayTrips = result as Array<{
       slug?: string;
+      modified_gmt?: string;
     }>;
 
     return dayTrips
-      .map((dayTrip) => dayTrip.slug?.trim() ?? "")
-      .filter(Boolean);
+      .map((dayTrip) => ({
+        slug: dayTrip.slug?.trim() ?? "",
+        lastModified: dayTrip.modified_gmt
+          ? `${dayTrip.modified_gmt}Z`
+          : undefined,
+      }))
+      .filter((entry) => entry.slug);
   } catch (error) {
     console.error(
       "Day Trip slugs fetching error:",
       error instanceof Error ? error.message : error,
     );
-    return [];
+    throw error;
   }
 }
 
 
+
+export async function getDayTripSlugs(): Promise<string[]> {
+  const entries = await getDayTripSitemapEntries();
+
+  return entries.map((entry) => entry.slug);
+}
 
 export function parseFaq(html: string): { question: string; answer: string }[] {
   if (!html) return [];

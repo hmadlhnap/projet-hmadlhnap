@@ -1,4 +1,5 @@
 import "server-only";
+import { fetchWordPress } from "@/lib/wordpress-fetch";
 import { cache } from "react";
 
 export interface WordPressRendered {
@@ -63,6 +64,7 @@ export interface PaginatedBlogPosts {
 
 interface WordPressPostSlug {
   slug: string;
+  modified_gmt?: string;
 }
 
 /* =========================================================
@@ -248,7 +250,7 @@ export async function getBlogPosts(page = 1,perPage = 6,): Promise<PaginatedBlog
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       next: {
         revalidate: BLOG_REVALIDATE_SECONDS,
         tags: [BLOG_CACHE_TAG],
@@ -285,7 +287,7 @@ export async function getBlogPosts(page = 1,perPage = 6,): Promise<PaginatedBlog
       error instanceof Error ? error.message : error,
     );
 
-    return emptyResult;
+    throw error;
   }
 }
 
@@ -316,7 +318,7 @@ export const getBlogPostBySlug = cache(
     }
 
     try {
-      const response = await fetch(url, {
+      const response = await fetchWordPress(url, {
         next: {
           revalidate: BLOG_REVALIDATE_SECONDS,
           tags: [BLOG_CACHE_TAG, `wordpress-blog-post-${normalizedSlug}`],
@@ -333,7 +335,11 @@ export const getBlogPostBySlug = cache(
 
       const result = await response.json();
 
-      const posts = Array.isArray(result) ? (result as WordPressPost[]) : [];
+      if (!Array.isArray(result)) {
+        throw new Error("Unexpected WordPress response");
+      }
+
+      const posts = result as WordPressPost[];
 
       return posts[0] ?? null;
     } catch (error) {
@@ -342,7 +348,7 @@ export const getBlogPostBySlug = cache(
         error instanceof Error ? error.message : error,
       );
 
-      return null;
+      throw error;
     }
   },
 );
@@ -360,7 +366,7 @@ async function getBlogSlugsPage(page: number): Promise<{
     status: "publish",
     per_page: "100",
     page: String(page),
-    _fields: "slug",
+    _fields: "slug,modified_gmt",
   });
 
   if (!url) {
@@ -371,7 +377,7 @@ async function getBlogSlugsPage(page: number): Promise<{
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await fetchWordPress(url, {
       next: {
         revalidate: BLOG_REVALIDATE_SECONDS,
         tags: [BLOG_CACHE_TAG],
@@ -406,20 +412,15 @@ async function getBlogSlugsPage(page: number): Promise<{
       error instanceof Error ? error.message : error,
     );
 
-    return {
-      posts: [],
-      totalPages: 1,
-    };
+    throw error;
   }
 }
 
 
-export async function getBlogPostSlugs(): Promise<string[]> {
+export async function getBlogSitemapEntries(): Promise<
+  Array<{ slug: string; lastModified?: string }>
+> {
   const firstPage = await getBlogSlugsPage(1);
-
-  if (firstPage.totalPages === 1) {
-    return firstPage.posts.map((post) => post.slug).filter(Boolean);
-  }
 
   const remainingPageNumbers = Array.from(
     {
@@ -436,8 +437,17 @@ export async function getBlogPostSlugs(): Promise<string[]> {
     ...firstPage.posts,
     ...remainingPages.flatMap((result) => result.posts),
   ]
-    .map((post) => post.slug)
-    .filter(Boolean);
+    .filter((post) => post.slug)
+    .map((post) => ({
+      slug: post.slug,
+      lastModified: post.modified_gmt ? `${post.modified_gmt}Z` : undefined,
+    }));
+}
+
+export async function getBlogPostSlugs(): Promise<string[]> {
+  const entries = await getBlogSitemapEntries();
+
+  return entries.map((entry) => entry.slug);
 }
 
 

@@ -3,6 +3,7 @@ import TourCard from "@/components/sections/tour/TourCard";
 import { getToursByDepartureAndType } from "@/lib/tours";
 import ContactSection from "@/components/sections/Home/ContactSection";
 import {getActivitiesCards} from "@/data/activities";
+import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 import ActivityCard from "@/components/sections/activities/ActivityCard";
 
 
@@ -81,6 +82,21 @@ export default async function ToursPage(): Promise<React.JSX.Element> {
       aria-labelledby="tours-title"
       className="bg-background py-6 lg:py-8"
     >
+      <ListPageJsonLd
+        path="/marrakech-tours"
+        name="Marrakech Tours"
+        description="Private Morocco tours from Marrakech and activities in and around the city."
+        items={[
+          ...tours.map((tour) => ({
+            name: tour.title,
+            path: `/tours/${tour.slug}`,
+          })),
+          ...activities.map((activity) => ({
+            name: activity.title,
+            path: `/activities/${activity.slug}`,
+          })),
+        ]}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
@@ -132,9 +148,9 @@ export default async function ToursPage(): Promise<React.JSX.Element> {
               </h2>
 
               <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg">
-                Discover unforgettable experiences in and around Marrakech—from
-                hot air balloon rides and quad biking to traditional hammams and
-                authentic cooking classes.
+                Discover experiences in and around Marrakech: a sunrise hot air
+                balloon ride, a guided tour of the Medina and an evening in the
+                Agafay Desert.
               </p>
             </div>
 

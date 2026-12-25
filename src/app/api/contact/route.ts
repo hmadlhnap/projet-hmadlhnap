@@ -8,6 +8,39 @@ interface ContactRequestBody {
   email?: unknown;
   whatsapp?: unknown;
   message?: unknown;
+  website?: unknown;
+}
+
+const MAX_LENGTH = { fullName: 120, email: 200, whatsapp: 40, message: 5000 };
+
+const RATE_LIMIT_MAX = 10;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const recentRequests = new Map<string, number[]>();
+
+function isRateLimited(request: Request): boolean {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+
+  // Without a visitor address, everyone would share one limit.
+  if (!ip) {
+    return false;
+  }
+
+  const now = Date.now();
+
+  for (const [key, times] of recentRequests) {
+    if (times.every((time) => now - time >= RATE_LIMIT_WINDOW_MS)) {
+      recentRequests.delete(key);
+    }
+  }
+
+  const times = (recentRequests.get(ip) ?? []).filter(
+    (time) => now - time < RATE_LIMIT_WINDOW_MS,
+  );
+
+  times.push(now);
+  recentRequests.set(ip, times);
+
+  return times.length > RATE_LIMIT_MAX;
 }
 
 
@@ -34,6 +67,14 @@ export async function POST(request: Request) {
     const whatsapp = typeof body.whatsapp === "string" ? body.whatsapp.trim() : "";
     const message = typeof body.message === "string" ? body.message.trim() : "";
 
+    // Spam robots fill in the hidden field: answer normally, send nothing
+    if (typeof body.website === "string" && body.website.trim()) {
+      return NextResponse.json({
+        success: true,
+        message: "Message sent successfully.",
+      });
+    }
+
     // 3. Required fields
     if (!fullName || !email || !message) {
       return NextResponse.json(
@@ -59,6 +100,32 @@ export async function POST(request: Request) {
         {
           status: 400,
         },
+      );
+    }
+
+    if (
+      fullName.length > MAX_LENGTH.fullName ||
+      email.length > MAX_LENGTH.email ||
+      whatsapp.length > MAX_LENGTH.whatsapp ||
+      message.length > MAX_LENGTH.message
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Your message is too long. Please shorten it.",
+        },
+        { status: 400 },
+      );
+    }
+
+    if (isRateLimited(request)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Too many messages. Please try again later or contact us on WhatsApp.",
+        },
+        { status: 429 },
       );
     }
 

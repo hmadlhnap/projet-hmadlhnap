@@ -140,7 +140,7 @@ export function createActivityJsonLd(activity: Activity) {
             "@type": "ListItem",
             position: 2,
             name: "Activities",
-            item: `${SITE_URL}/activities`,
+            item: `${SITE_URL}/marrakech-tours`,
           },
           {
             "@type": "ListItem",

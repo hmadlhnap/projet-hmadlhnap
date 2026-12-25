@@ -36,7 +36,7 @@ export default function BlogCard({post,}: { post: WordPressBlogCard;}): React.JS
      
       <h2 className="mt-4 line-clamp-2 text-xl font-bold leading-snug text-heading">
         <Link
-          href={`/blog/${post.slug}`}
+          href={`/blog/${post.slug}`} prefetch={false}
           className="transition-colors before:absolute before:inset-0 hover:text-primary"
         >
           {title}

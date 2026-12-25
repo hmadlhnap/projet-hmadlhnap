@@ -21,7 +21,7 @@ const socials: SocialItem[] = [
   },
   {
     name: "TripAdvisor",
-    link: "https://www.tripadvisor.co.uk/Attraction_Review-g293734-d34329503-Reviews-Itinerary_Morocco_Tours-Marrakech_Marrakech_Safi.html",
+    link: "https://www.tripadvisor.co.uk/Attraction_Review-g293734-d34329503-Reviews-Marrakech_Package-Marrakech_Marrakech_Safi.html",
     icon: <FaTripadvisor aria-hidden="true" />,
   },
   {

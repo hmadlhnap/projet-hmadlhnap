@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "About Marrakech Package | Meet Ahmed, Your Local Morocco Expert",
   description:
-    "Discover the story behind Marrakech Package. Founded by Ahmed, a local Morocco expert, we craft private tours, shared group trips, and tailor-made desert itineraries across Morocco.",
+    "Meet Ahmed, founder of Marrakech Package, and the local team behind our private tours, shared group trips and tailor-made desert itineraries in Morocco.",
   keywords: [
     "about Marrakech Package",
     "Morocco travel agency",

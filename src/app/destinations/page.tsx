@@ -2,6 +2,7 @@ import { getToursGroupedByDeparture } from "@/lib/tours";
 import Image from "next/image";
 import TourCard from "@/components/sections/tour/TourCard";
 import type { Metadata } from "next";
+import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
 export const metadata: Metadata = {
   title: "Private Morocco Tours | Marrakech, Fes, Agadir & More",
@@ -70,6 +71,17 @@ export default async function ToursPage() {
 
   return (
     <section className="bg-background py-10">
+      <ListPageJsonLd
+        path="/destinations"
+        name="Private Morocco Tours"
+        description="Private Morocco tours departing from Marrakech, Fes, Agadir, Casablanca and Tangier."
+        items={groups.flatMap((group) =>
+          group.tours.map((tour) => ({
+            name: tour.title,
+            path: `/tours/${tour.slug}`,
+          })),
+        )}
+      />
       <section className="bg-background">
         <div className="mx-auto grid min-h-[400px] max-w-6xl grid-cols-1 items-center gap-10 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.9fr)] lg:gap-16 lg:px-8 lg:py-10">
           <div className="max-w-2xl">

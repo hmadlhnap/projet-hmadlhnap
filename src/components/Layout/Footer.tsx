@@ -6,7 +6,10 @@ import ReseauxSociaux from "@/components/ui/ReseauxSociaux";
 
 const QUICK_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/marrakech-tours", label: "Marrakech Package" },
+  { href: "/marrakech-tours", label: "Marrakech Tours" },
+  { href: "/shared-group-tours", label: "Shared Group Tours" },
+  { href: "/day-trips", label: "Day Trips" },
+  { href: "/destinations", label: "Destinations" },
   { href: "/about", label: "About Us" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact Us" },
@@ -80,6 +83,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-footer-foreground/90 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <ChevronRight className="h-4 w-4 text-primary" />

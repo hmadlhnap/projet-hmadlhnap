@@ -16,7 +16,7 @@ The WordPress CMS at cms.marrakechpackage.com is used only as the content manage
 - [Private Morocco Tours by Destination](https://marrakechpackage.com/destinations): Private Morocco tours organized by departure city, including Marrakech, Fes, Casablanca, Agadir, and Tangier.
 - [Shared Group Tours](https://marrakechpackage.com/shared-group-tours): Shared group tours in Morocco with scheduled itineraries and shared transportation.
 - [Day Trips from Marrakech](https://marrakechpackage.com/day-trips): Day trips from Marrakech to natural, cultural, mountain, coastal, and countryside destinations.
-- [Marrakech Activities](https://marrakechpackage.com/activities): Activities and experiences in and around Marrakech.
+- [Marrakech Activities](https://marrakechpackage.com/marrakech-tours): Activities and experiences in and around Marrakech.
 - [Morocco Travel Blog](https://marrakechpackage.com/blog): Morocco travel guides, Marrakech advice, destination information, activities, markets, culture, and tour-planning content.
 - [About Marrakech Package](https://marrakechpackage.com/about): Information about Marrakech Package and its Morocco travel services.
 - [Contact Marrakech Package](https://marrakechpackage.com/contact): Contact information and trip inquiry options.
@@ -138,7 +138,7 @@ Individual day-trip pages contain destination descriptions, highlights, detailed
 
 ## Marrakech Activities
 
-- [Marrakech Activities](https://marrakechpackage.com/activities): Activities and things to do in Marrakech and surrounding areas.
+- [Marrakech Activities](https://marrakechpackage.com/marrakech-tours): Activities and things to do in Marrakech and surrounding areas.
 
 Important activity themes include:
 
@@ -306,7 +306,7 @@ For day trips:
 
 For activities:
 
-- [Marrakech Activities](https://marrakechpackage.com/activities)
+- [Marrakech Activities](https://marrakechpackage.com/marrakech-tours)
 
 For travel information:
 

@@ -49,7 +49,7 @@ export default function CarteDayTrip({ dayTrip }: CarteDayTripProps) {
     <article className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-border bg-card ">
       {/* Image */}
       <Link
-        href={detailsUrl}
+        href={detailsUrl} prefetch={false}
         aria-label={`View details of ${dayTrip.title}`}
         className="relative block aspect-[16/9] overflow-hidden bg-muted"
       >
@@ -70,7 +70,7 @@ export default function CarteDayTrip({ dayTrip }: CarteDayTripProps) {
       <div className="flex  flex-1 flex-col p-6">
         <h2 className="text-2xl font-semibold leading-tight text-heading">
           <Link
-            href={detailsUrl}
+            href={detailsUrl} prefetch={false}
             className="transition-colors duration-200 hover:text-primary"
           >
             {dayTrip.title}
@@ -103,7 +103,7 @@ export default function CarteDayTrip({ dayTrip }: CarteDayTripProps) {
 
           {/* View details */}
           <Link
-            href={detailsUrl}
+            href={detailsUrl} prefetch={false}
             className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary transition-colors duration-200 hover:text-primary-hover"
           >
             View Details

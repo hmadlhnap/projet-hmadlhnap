@@ -34,6 +34,13 @@ export function createHomeJsonLd(faqs: HomeFaq[]) {
         url: SITE_URL,
         description: HOME_DESCRIPTION,
         additionalType: "https://schema.org/TravelAgency",
+        logo: `${SITE_URL}/images/logofooter.jpeg`,
+        telephone: "+212642618936",
+        email: "info@marrakechpackage.com",
+        sameAs: [
+          "https://www.instagram.com/marrakech_package",
+          "https://www.tripadvisor.co.uk/Attraction_Review-g293734-d34329503-Reviews-Marrakech_Package-Marrakech_Marrakech_Safi.html",
+        ],
         areaServed: {
           "@type": "Country",
           name: "Morocco",

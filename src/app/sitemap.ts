@@ -1,19 +1,19 @@
 import type { MetadataRoute } from "next";
 
 import { getActivitySlugs } from "@/data/activities";
-import { getBlogPostSlugs } from "@/lib/blogs";
-import { getDayTripSlugs } from "@/lib/daytrips";
-import { getTourSlugs } from "@/lib/tours";
+import { getBlogSitemapEntries } from "@/lib/blogs";
+import { getDayTripSitemapEntries } from "@/lib/daytrips";
+import { getTourSitemapEntries } from "@/lib/tours";
 
 const SITE_URL = "https://marrakechpackage.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const activitySlugs = getActivitySlugs();
 
-  const [blogSlugs, dayTripSlugs, tourSlugs] = await Promise.all([
-    getBlogPostSlugs(),
-    getDayTripSlugs(),
-    getTourSlugs(),
+  const [blogEntries, dayTripEntries, tourEntries] = await Promise.all([
+    getBlogSitemapEntries(),
+    getDayTripSitemapEntries(),
+    getTourSitemapEntries(),
   ]);
 
   /* =========================================================
@@ -47,11 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/activities`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
       url: `${SITE_URL}/blog`,
       changeFrequency: "weekly",
       priority: 0.8,
@@ -72,8 +67,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
      TOUR PAGES
   ========================================================= */
 
-  const tourPages: MetadataRoute.Sitemap = tourSlugs.map((slug) => ({
+  const tourPages: MetadataRoute.Sitemap = tourEntries.map(({ slug, lastModified }) => ({
     url: `${SITE_URL}/tours/${slug}`,
+    lastModified,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
@@ -82,8 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
      DAY TRIP PAGES
   ========================================================= */
 
-  const dayTripPages: MetadataRoute.Sitemap = dayTripSlugs.map((slug) => ({
+  const dayTripPages: MetadataRoute.Sitemap = dayTripEntries.map(({ slug, lastModified }) => ({
     url: `${SITE_URL}/day-trips/${slug}`,
+    lastModified,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
@@ -92,8 +89,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
      BLOG POSTS
   ========================================================= */
 
-  const blogPages: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
+  const blogPages: MetadataRoute.Sitemap = blogEntries.map(({ slug, lastModified }) => ({
     url: `${SITE_URL}/blog/${slug}`,
+    lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
