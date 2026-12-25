@@ -4,7 +4,6 @@ import DesertExperienceSelector from "@/components/sections/Home/ExperienceSelec
 import FAQ from "@/components/sections/Home/FAQ";
 import GoodToKnow from "@/components/sections/Home/GoodToKnow";
 import HeroSection from "@/components/sections/Home/HeroSection";
-import SharedGroupOffer from "@/components/sections/Home/SharedGroupOffer";
 import Topblogs from "@/components/sections/Home/Topblogs";
 import Topdaytrips from "@/components/sections/Home/Topdaytrips";
 import Toptours from "@/components/sections/Home/Toptours";
@@ -164,7 +163,6 @@ export default async function Home() {
       <TripAdvisorReviews />
       <DesertExperienceSelector />
       <Topdaytrips dayTrips={dayTrips} activities={activities} />
-      <SharedGroupOffer />
       <GoodToKnow />
       <TravelStyles TRAVEL_STYLES={TRAVEL_STYLES} />
       <Topblogs posts={topBlogPosts} />
