@@ -7,9 +7,9 @@ import ActivityCard from "@/components/sections/activities/ActivityCard";
 
 
 export const metadata: Metadata = {
-  title: "Marrakech Activities | Things to Do in Morocco",
+  title: "Marrakech Tours | Private Morocco Tours from Marrakech",
 
-description:"Discover the best Marrakech activities and things to do in Morocco with Marrakech Package. Enjoy hot air balloon rides, desert adventures, cultural experiences and unforgettable local activities.",
+description:"Private Morocco tours from Marrakech: Sahara desert trips, Atlas Mountains and imperial cities, plus hot air balloon rides and Agafay Desert activities.",
 
   keywords: [
     "tours from Marrakech",
@@ -27,7 +27,7 @@ description:"Discover the best Marrakech activities and things to do in Morocco 
   ],
 
   alternates: {
-    canonical: "/tours",
+    canonical: "/marrakech-tours",
   },
 
   robots: {
@@ -48,7 +48,7 @@ description:"Discover the best Marrakech activities and things to do in Morocco 
     locale: "en_US",
     url: "/marrakech-tours",
     siteName: "Marrakech Package",
-    title: "Marrakech Activities | Private Morocco Tours",
+    title: "Marrakech Tours | Private Morocco Tours from Marrakech",
     description:
       "Explore private tours from Marrakech, Sahara desert journeys, Atlas Mountains escapes, Agafay Desert experiences and top activities in Marrakech.",
     images: [
@@ -63,7 +63,7 @@ description:"Discover the best Marrakech activities and things to do in Morocco 
 
   twitter: {
     card: "summary_large_image",
-    title: "Marrakech Activities | Private Morocco Tours",
+    title: "Marrakech Tours | Private Morocco Tours from Marrakech",
     description:
       "Explore private tours from Marrakech, Sahara trips, Atlas Mountains, Agafay Desert and top Marrakech activities.",
     images: ["/images/desert.webp"],
