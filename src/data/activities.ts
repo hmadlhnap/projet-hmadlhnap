@@ -54,6 +54,13 @@ export interface ActivitySeo {
   keywords: string[];
 }
 
+export interface ActivityGuideSection {
+  title: string;
+  intro?: string;
+  items?: { name: string; text: string }[];
+  links?: { label: string; href: string }[];
+}
+
 export interface Activity {
   id: number;
 
@@ -82,6 +89,8 @@ export interface Activity {
 
   included: string[];
   excluded: string[];
+
+  guideSections?: ActivityGuideSection[];
 
   faq: ActivityFaq[];
 }
@@ -274,22 +283,24 @@ export const activities: Activity[] = [
 
     slug: "marrakech-tour-guide",
 
-    title: "Marrakech Tour Guide",
+    title: "Marrakech Guided Tour",
 
     badge: "GUIDED CITY TOUR",
 
     shortDescription:
-      "Explore Marrakech with a local guide through the Medina, historic landmarks, traditional souks and cultural sites while learning about the city’s history and daily life.",
+      "A private guided tour of Marrakech on foot. Discover the Medina, the souks and the historic monuments in 3 to 4 hours with a local guide who explains what you see.",
 
     seo: {
-      title: "Marrakech Tour Guide | Private Guided City Tour",
+      title: "Marrakech Guided Tour | Private Medina Tour with a Guide",
 
       description:
-        "Explore the Medina with a Marrakech tour guide and visit historic landmarks, traditional souks and cultural sites on a private guided city tour.",
+        "Private guided tour of Marrakech with a local guide: Medina, souks and monuments in 3 to 4 hours. Guides in English, French and Spanish.",
 
       keywords: [
-        "marrakech tour guide",
         "marrakech guided tour",
+        "guided tour of marrakech",
+        "marrakech guided tours",
+        "marrakech tour guide",
         "marrakech private tour guide",
         "marrakech city tour",
         "private guide marrakech",
@@ -354,16 +365,14 @@ export const activities: Activity[] = [
     overviewTitle: "About the Marrakech Guided Tour",
 
     overview: [
-      "Explore the historic center of Marrakech with a local guide who can provide context about the city’s architecture, traditions and everyday life.",
+      "This guided tour of Marrakech takes you through the Medina, the old walled city, on foot. Your local guide meets you at your riad, your hotel or a meeting point in the center.",
 
-      "The Marrakech tour guide experience focuses on the Medina and its most characteristic areas, including narrow streets, traditional souks, historic monuments and lively public spaces.",
+      "You walk through the souks, see craftsmen at work and visit the historic places that interest you most. Your guide explains the architecture, the traditions and daily life behind the walls.",
 
-      "Walking with a guide makes it easier to understand how the different areas of the Medina connect while learning more about Moroccan craftsmanship, history and local customs.",
-
-      "The private format allows the visit to move at a comfortable pace and gives travelers time to ask questions throughout the tour.",
+      "The tour is private, so only your own group takes part. You can walk at your own pace, ask questions and stop for photos or mint tea when you like.",
     ],
 
-    itineraryTitle: "Marrakech Tour Guide Itinerary",
+    itineraryTitle: "Marrakech Guided Tour Itinerary",
 
     itinerary: [
       {
@@ -414,16 +423,89 @@ export const activities: Activity[] = [
       "Tips and gratuities",
     ],
 
+    guideSections: [
+      {
+        title: "What You Can See on a Guided Tour of Marrakech",
+        intro:
+          "Three to four hours is not enough for every monument, so tell us what you like most and your guide will plan the route around it. These are the places travelers ask for most often.",
+        items: [
+          {
+            name: "The souks",
+            text: "Covered market streets for leather, metal, wood, carpets and spices, each with its own craft.",
+          },
+          {
+            name: "Ben Youssef Madrasa",
+            text: "A former Quran school with a courtyard of carved cedar, plaster and colorful tiles.",
+          },
+          {
+            name: "Bahia Palace",
+            text: "A 19th-century palace with painted ceilings, courtyards and gardens.",
+          },
+          {
+            name: "The Mellah",
+            text: "The old Jewish quarter, close to Bahia Palace, with its own streets and markets.",
+          },
+          {
+            name: "Koutoubia Mosque",
+            text: "The best-known minaret in the city. Visitors who are not Muslim see it from the outside and from the gardens.",
+          },
+          {
+            name: "Jemaa el-Fna",
+            text: "The main square, and a good place to end the tour before lunch or sunset.",
+          },
+        ],
+      },
+      {
+        title: "Morning or Afternoon Tour?",
+        items: [
+          {
+            name: "Morning",
+            text: "Cooler and quieter, and the best time for the monuments. We recommend it in summer.",
+          },
+          {
+            name: "Afternoon",
+            text: "The souks are livelier, and you can finish near Jemaa el-Fna as the square fills up for the evening.",
+          },
+          {
+            name: "Friday",
+            text: "Some shops in the souks close for part of the day, so choose another day if shopping matters to you.",
+          },
+        ],
+      },
+      {
+        title: "Plan the Rest of Your Stay",
+        links: [
+          {
+            label: "10 best things to do in Marrakech, with ticket prices and opening times",
+            href: "/blog/10-best-things-to-do-in-marrakech",
+          },
+          {
+            label: "3-day Marrakech itinerary",
+            href: "/blog/the-ultimate-3-day-marrakech-itinerary-complete-travel-guide",
+          },
+          {
+            label: "Day trips from Marrakech",
+            href: "/day-trips",
+          },
+        ],
+      },
+    ],
+
     faq: [
       {
-        question: "How long does the Marrakech tour guide experience last?",
+        question: "Do I need a guide in Marrakech?",
+        answer:
+          "You can visit the Medina alone, but the streets are easy to get lost in and most monuments have few explanations. A guide saves you time and tells you the stories behind the places, which is most useful on your first day.",
+      },
+      {
+        question: "How long does a guided tour of Marrakech take?",
         answer:
           "The standard guided visit normally lasts around 3 to 4 hours depending on the itinerary, walking pace and selected stops.",
       },
       {
         question: "Is the Marrakech guided tour private?",
         answer:
-          "Yes. This activity can be organized as a private guided experience for the travelers included in your reservation.",
+          "Yes. The tour is private, so only the people in your booking take part.",
       },
       {
         question: "Where does the Marrakech city tour start?",
@@ -444,6 +526,21 @@ export const activities: Activity[] = [
         question: "What should I wear for the walking tour?",
         answer:
           "Comfortable walking shoes and weather-appropriate clothing are recommended because much of the experience takes place on foot.",
+      },
+      {
+        question: "Which languages do the guides speak?",
+        answer:
+          "Guided tours are available in English, French and Spanish. Tell us your language when you book.",
+      },
+      {
+        question: "Is the tour suitable for children?",
+        answer:
+          "Yes. Because the tour is private, your guide can walk more slowly, take breaks and choose a shorter route for families.",
+      },
+      {
+        question: "How do I book a guided tour in Marrakech?",
+        answer:
+          "Send us a WhatsApp message with your date, the number of people and your hotel or riad. We confirm the guide, the meeting point and the price before you decide.",
       },
     ],
   },

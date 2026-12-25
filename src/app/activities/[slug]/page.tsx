@@ -5,6 +5,8 @@ import HeroTour from "@/components/sections/tour/HeroTour";
 import HighlightsActivities from "@/components/sections/activities/HighlightsActivities";
 import OverviewActivities from "@/components/sections/activities/OverviewActivities";
 import ItineraryActivities from "@/components/sections/activities/ItineraryActivities";
+import ActivityGuide from "@/components/sections/activities/ActivityGuide";
+import WhatsAppBar from "@/components/ui/WhatsAppBar";
 import FaqActivities from "@/components/sections/activities/FaqActivities";
 import { createActivityJsonLd } from "@/components/seo/activitiesseojson";
 
@@ -159,7 +161,11 @@ export default async function ActivityPage({ params }: ActivityPageProps) {
         included={activity.included}
         excluded={activity.excluded}
       />
+      {activity.guideSections && (
+        <ActivityGuide sections={activity.guideSections} />
+      )}
       <FaqActivities faq={activity.faq} />
+      <WhatsAppBar tripTitle={activity.title} />
     </>
   );
 }
