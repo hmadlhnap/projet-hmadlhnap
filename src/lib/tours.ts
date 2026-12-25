@@ -739,6 +739,27 @@ export async function getToursByDepartureAndType(departureSlug: string,typeSlug:
 }
 
 
+/**
+ * Tours chosen by hand, returned in the order of the slugs.
+ * A tour that no longer exists in WordPress is skipped.
+ */
+export async function getToursBySlugs(slugs: string[]): Promise<TourCard[]> {
+  if (slugs.length === 0) {
+    return [];
+  }
+
+  const tours = await fetchTourCards(
+    { slug: slugs.join(",") },
+    ["wordpress-featured-tours"],
+    slugs.length,
+  );
+
+  return slugs
+    .map((slug) => tours.find((tour) => tour.slug === slug))
+    .filter((tour): tour is TourCard => tour !== undefined);
+}
+
+
 // GET TOURS GROUPED BY DEPARTURE
 
 export async function getToursGroupedByDeparture(): Promise<ToursByDepartureGroup[]> {

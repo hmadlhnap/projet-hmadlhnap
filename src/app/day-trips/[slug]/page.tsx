@@ -12,6 +12,8 @@ import ContactSection from '@/components/sections/Home/ContactSection';
 import DayTripJsonLd from '@/components/seo/DayTripJsonLd';
 import { getDayTripSlugs } from '@/lib/daytrips';
 import { notFound } from "next/navigation";
+import TripAdvisorScore from "@/components/ui/TripAdvisorScore";
+import WhatsAppBar from "@/components/ui/WhatsAppBar";
 
 
 const SITE_URL = "https://marrakechpackage.com";
@@ -187,6 +189,7 @@ async function page({
           </div>
 
           <aside className="h-fit px-4 sm:px-0 lg:sticky lg:top-24">
+            <TripAdvisorScore />
             <DayTripWhatsAppForm
               dayTripTitle={detailstrip.title.rendered}
               price={acf.shared_tour_price}
@@ -202,6 +205,7 @@ async function page({
       />
       <FaqDayTrip faq={acf.faq} />
       <ContactSection />
+      <WhatsAppBar tripTitle={htmlToText(detailstrip.title.rendered)} />
     </>
   );
 }

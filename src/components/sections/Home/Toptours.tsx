@@ -30,7 +30,7 @@ function Toptours({ tours }: { tours: TourCardType[] }) {
         {tours.length > 0 ? (
           <>
             <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {tours.slice(0, 3).map((tour) => (
+              {tours.slice(0, 6).map((tour) => (
                 <TourCard key={tour.id} tour={tour} />
               ))}
             </div>

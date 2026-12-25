@@ -273,3 +273,10 @@ html,body {
   .blog-content blockquote {
     padding: 1rem 1.125rem;
   }
+
+/* Keeps the end of the page visible above the fixed WhatsApp bar */
+@media (max-width: 1023px) {
+  body:has([data-whatsapp-bar]) {
+    padding-bottom: 73px;
+  }
+}

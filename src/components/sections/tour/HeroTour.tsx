@@ -1,7 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { BedDouble,Clock3, Compass ,MapPin} from "lucide-react";
+
+import { createWhatsAppUrl } from "@/lib/contact";
 
 
 interface HeroTourProps {
@@ -111,12 +112,16 @@ export default function HeroTour({title,tourBadge,heroDescription,heroImage,dura
           </div>
 
           <div className="mt-6">
-            <Link
-              href="/contact"
+            <a
+              href={createWhatsAppUrl(
+                `Hello Marrakech Package, I would like a free quote for: ${title}`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-10 items-center justify-center rounded-lg bg-primary px-3 py-2 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Get a Free Quote
-            </Link>
+            </a>
           </div>
         </div>
       </div>

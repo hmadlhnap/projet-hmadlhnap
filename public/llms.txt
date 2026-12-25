@@ -2,7 +2,7 @@
 
 > Marrakech Package is a Morocco travel website specializing in private Morocco tours, shared group tours, Sahara desert journeys, day trips from Marrakech, local activities, and practical Morocco travel guides.
 
-Marrakech Package helps travelers plan trips across Morocco with routes departing from Marrakech, Casablanca, Fes, Agadir, Tangier, and other destinations. The website includes detailed multi-day itineraries, desert tours, day trips, activities, travel guides, FAQs, destination information, tour inclusions and exclusions, and booking contact options.
+Marrakech Package helps travelers plan trips across Morocco with routes departing from Marrakech, Casablanca, Fes, Tangier, and other destinations. The website includes detailed multi-day itineraries, desert tours, day trips, activities, travel guides, FAQs, destination information, tour inclusions and exclusions, and booking contact options.
 
 The public website is:
 https://marrakechpackage.com
@@ -13,7 +13,7 @@ The WordPress CMS at cms.marrakechpackage.com is used only as the content manage
 
 - [Home](https://marrakechpackage.com/): Main overview of Marrakech Package, including private Morocco tours, shared group tours, Sahara desert trips, Marrakech day trips, activities, travel styles, travel information, FAQs, and contact options.
 - [Marrakech Tours](https://marrakechpackage.com/marrakech-tours): Private tours departing from Marrakech, including multi-day Morocco routes and Sahara desert itineraries.
-- [Private Morocco Tours by Destination](https://marrakechpackage.com/destinations): Private Morocco tours organized by departure city, including Marrakech, Fes, Casablanca, Agadir, and Tangier.
+- [Private Morocco Tours by Destination](https://marrakechpackage.com/destinations): Private Morocco tours organized by departure city, including Marrakech, Fes, Casablanca, and Tangier.
 - [Shared Group Tours](https://marrakechpackage.com/shared-group-tours): Shared group tours in Morocco with scheduled itineraries and shared transportation.
 - [Day Trips from Marrakech](https://marrakechpackage.com/day-trips): Day trips from Marrakech to natural, cultural, mountain, coastal, and countryside destinations.
 - [Marrakech Activities](https://marrakechpackage.com/marrakech-tours): Activities and experiences in and around Marrakech.
@@ -75,10 +75,6 @@ Relevant tour themes include:
 ### Fes
 
 Private tours from Fes may include Merzouga, Erg Chebbi, the Middle Atlas Mountains, Ziz Valley, Marrakech, and other Moroccan destinations.
-
-### Agadir
-
-Private Morocco itineraries may also depart from Agadir and connect the Atlantic coast with inland and southern Morocco destinations.
 
 ### Tangier
 
@@ -208,7 +204,6 @@ The website contains travel information and tour itineraries involving destinati
 - Ifrane
 - Midelt
 - Ziz Valley
-- Agadir
 - Essaouira
 - Ourika Valley
 - Ouzoud Waterfalls

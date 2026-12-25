@@ -5,10 +5,10 @@ import type { Metadata } from "next";
 import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
 export const metadata: Metadata = {
-  title: "Private Morocco Tours | Marrakech, Fes, Agadir & More",
+  title: "Private Morocco Tours | Marrakech, Fes & Casablanca",
 
   description:
-    "Explore private Morocco tours departing from Marrakech, Fes, Agadir, Casablanca and Tangier, including Sahara desert tours, cultural routes and multi-day journeys.",
+    "Explore private Morocco tours departing from Marrakech, Fes, Casablanca and Tangier, including Sahara desert tours, cultural routes and multi-day journeys.",
 
   keywords: [
     "private Morocco tours",
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
     "private tours Morocco",
     "private tours from Marrakech",
     "private tours from Fes",
-    "private tours from Agadir",
     "private tours from Casablanca",
     "private tours from Tangier",
     "Morocco desert tours",
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/destinations",
     siteName: "Marrakech Package",
-    title: "Private Morocco Tours | Marrakech, Fes, Agadir & More",
+    title: "Private Morocco Tours | Marrakech, Fes & Casablanca",
     description:"Explore private Morocco tours from Morocco's major departure cities, including Sahara desert journeys, cultural routes and multi-day experiences.",
     images: [
       {
@@ -59,9 +58,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Private Morocco Tours | Marrakech, Fes, Agadir & More",
+    title: "Private Morocco Tours | Marrakech, Fes & Casablanca",
     description:
-      "Explore private Morocco tours from Marrakech, Fes, Agadir and other cities, including Sahara desert and multi-day journeys.",
+      "Explore private Morocco tours from Marrakech, Fes, Casablanca and Tangier, including Sahara desert and multi-day journeys.",
     images: ["/images/marrakech2.jpeg"],
   },
 };
@@ -74,7 +73,7 @@ export default async function ToursPage() {
       <ListPageJsonLd
         path="/destinations"
         name="Private Morocco Tours"
-        description="Private Morocco tours departing from Marrakech, Fes, Agadir, Casablanca and Tangier."
+        description="Private Morocco tours departing from Marrakech, Fes, Casablanca and Tangier."
         items={groups.flatMap((group) =>
           group.tours.map((tour) => ({
             name: tour.title,

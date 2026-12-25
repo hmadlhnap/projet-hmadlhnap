@@ -13,6 +13,8 @@ import RelatedTours from '@/components/sections/tour/RelatedTours';
 import { Metadata } from 'next';
 import { createTourJsonLd } from '@/components/seo/tourseojsonld';
 import { notFound } from "next/navigation";
+import TripAdvisorScore from '@/components/ui/TripAdvisorScore';
+import WhatsAppBar from '@/components/ui/WhatsAppBar';
 
 
 const SITE_URL = "https://marrakechpackage.com";
@@ -164,6 +166,7 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
           </div>
 
           <aside className="h-fit px-4 sm:px-0 lg:sticky lg:top-24">
+            <TripAdvisorScore />
             <DayTripWhatsAppForm
               dayTripTitle={tourdetails.title.rendered}
               price={acf.price}
@@ -188,6 +191,10 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
       <FaqDayTrip faq={acf.faq} />
       <RelatedTours tours={relatedTours} />
       <ContactSection />
+      <WhatsAppBar
+        tripTitle={htmlToText(tourdetails.title.rendered)}
+        price={acf.price}
+      />
     </>
   );
 }

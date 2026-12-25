@@ -6,6 +6,8 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
+import { TRIPADVISOR } from "@/lib/contact";
+
 type SocialItem = {
   name: string;
   link: string;
@@ -21,7 +23,7 @@ const socials: SocialItem[] = [
   },
   {
     name: "TripAdvisor",
-    link: "https://www.tripadvisor.co.uk/Attraction_Review-g293734-d34329503-Reviews-Marrakech_Package-Marrakech_Marrakech_Safi.html",
+    link: TRIPADVISOR.url,
     icon: <FaTripadvisor aria-hidden="true" />,
   },
   {

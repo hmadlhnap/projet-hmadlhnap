@@ -12,10 +12,19 @@ import WhyChooseUs from "@/components/sections/Home/WhychooseUs";
 import { getActivitiesCards } from "@/data/activities";
 import { getBlogPosts } from "@/lib/blogs";
 import { getCarteDayTrip } from "@/lib/daytrips";
-import { getToursByDepartureAndType } from "@/lib/tours";
+import { getToursBySlugs } from "@/lib/tours";
 import {Heart,Palmtree,ShieldCheck,UserRound,Users,UsersRound,} from "lucide-react";
 import { createHomeJsonLd } from "@/components/seo/homeSeoJson";
 import TripAdvisorReviews from "@/components/sections/Home/TripAdvisorReviews";
+
+const FEATURED_TOUR_SLUGS = [
+  "3-day-sahara-desert-tour-from-marrakech-to-merzouga",
+  "3-day-sahara-desert-tour-from-marrakech-shared-group",
+  "3-days-desert-tour-from-marrakech-to-fes",
+  "4-day-desert-tour-from-marrakech",
+  "moroccan-desert-adventure-7-days",
+  "10-days-in-morocco-tour-from-marrakech",
+];
 
 const TRAVEL_STYLES = [
   {
@@ -142,7 +151,7 @@ export default async function Home() {
 
   const [blogData, toptours, dayTrips] = await Promise.all([
     getBlogPosts(1, 3),
-    getToursByDepartureAndType("marrakech", "private", 3),
+    getToursBySlugs(FEATURED_TOUR_SLUGS),
     getCarteDayTrip(3),
   ]);
 
