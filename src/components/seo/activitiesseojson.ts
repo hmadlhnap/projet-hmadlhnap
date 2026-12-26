@@ -1,4 +1,5 @@
 import type { Activity } from "@/data/activities";
+import { ORGANIZATION_NODE } from "@/components/seo/organization";
 
 const SITE_URL =process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://marrakechpackage.com";
 const SITE_NAME = "Marrakech Package";
@@ -44,12 +45,7 @@ export function createActivityJsonLd(activity: Activity) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "TravelAgency",
-        "@id": ORGANIZATION_ID,
-        name: SITE_NAME,
-        url: SITE_URL,
-      },
+      ORGANIZATION_NODE,
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,

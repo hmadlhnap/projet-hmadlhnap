@@ -3,6 +3,7 @@ import "server-only";
 import type { WordPressTour } from "@/lib/tours";
 
 import { getTourImage, htmlToText, parseFaq } from "@/lib/tours";
+import { ORGANIZATION_NODE } from "@/components/seo/organization";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://marrakechpackage.com";
 const SITE_NAME = "Marrakech Package";
@@ -39,16 +40,7 @@ export function createTourJsonLd(tour: WordPressTour) {
   }));
 
   const graph: Record<string, unknown>[] = [
-    {
-      "@type": "TravelAgency",
-      "@id": ORGANIZATION_ID,
-      name: SITE_NAME,
-      url: SITE_URL,
-      areaServed: {
-        "@type": "Country",
-        name: "Morocco",
-      },
-    },
+    ORGANIZATION_NODE,
 
     {
       "@type": "WebSite",

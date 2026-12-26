@@ -4,6 +4,7 @@ import {
   parseFaq,
   type WordPressDayTrip,
 } from "@/lib/daytrips";
+import { ORGANIZATION_NODE } from "@/components/seo/organization";
 
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marrakechpackage.com";
@@ -43,12 +44,7 @@ export default function DayTripJsonLd({ dayTrip }: DayTripJsonLdProps) {
   const faqItems = parseFaq(acf.faq);
 
   const graph: Record<string, unknown>[] = [
-    {
-      "@type": "Organization",
-      "@id": organizationId,
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
+    ORGANIZATION_NODE,
     {
       "@type": "WebSite",
       "@id": websiteId,
