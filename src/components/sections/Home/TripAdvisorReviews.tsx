@@ -163,7 +163,7 @@ export default function TripAdvisorReviews() {
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="mx-auto mb-8 max-w-3xl text-center">
           <span
-            className=" font-body text-[11px] font-bold uppercase tracking-[0.22em] text-gold  " >
+            className=" font-body text-[11px] font-bold uppercase tracking-[0.22em] text-primary  " >
             Traveller Reviews
           </span>
 
