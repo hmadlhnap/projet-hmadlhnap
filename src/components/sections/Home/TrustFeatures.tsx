@@ -54,9 +54,9 @@ export default function TrustFeatures(): React.JSX.Element {
             >
               <span className="shrink-0 text-primary">{feature.icon}</span>
               <div className="min-w-0">
-                <h3 className="font-body text-lg font-bold text-heading">
+                <p className="font-heading text-lg font-bold text-heading">
                   {feature.title}
-                </h3>
+                </p>
                 <p className="mt-0.5 text-xs leading-relaxed text-text-muted">
                   {feature.description}
                 </p>

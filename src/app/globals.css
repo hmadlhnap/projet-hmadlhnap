@@ -112,10 +112,10 @@ h1,h2,h3,h4,h5,h6 {
   /* #EBE1D2 - bordure discrète */
 
   /* ─── PRIMARY - Orange Marrakech ─── */
-  --primary: 22 82% 42%;
+  --primary: 22 82% 38%;
   /* #DA5F16 - orange vif principal (boutons, liens, icônes) */
 
-  --primary-hover: 22 80% 40%;
+  --primary-hover: 22 80% 34%;
   /* #B24E12 - orange plus foncé au hover */
 
   --primary-foreground: 40 60% 98%;
