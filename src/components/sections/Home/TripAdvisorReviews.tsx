@@ -45,6 +45,7 @@ function RatingDots({ rating }: { rating: number }) {
   return (
     <div
       className="flex items-center gap-[3px]"
+      role="img"
       aria-label={`${rating} out of 5`}
     >
       {Array.from({ length: 5 }, (_, index) => (
