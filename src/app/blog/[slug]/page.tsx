@@ -104,7 +104,7 @@ export default async function BlogPostPage({params,}: {params: Promise<{ slug: s
       <div className="bg-background py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Back link */}
-          <Link
+          <Link prefetch={false}
             href="/blog"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
           >
@@ -174,7 +174,7 @@ export default async function BlogPostPage({params,}: {params: Promise<{ slug: s
                   <h2 className="text-lg font-bold text-heading">
                     More Articles
                   </h2>
-                  <Link
+                  <Link prefetch={false}
                     href="/blog"
                     className="text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
                   >
@@ -189,7 +189,7 @@ export default async function BlogPostPage({params,}: {params: Promise<{ slug: s
 
                     return (
                       <li key={related.id}>
-                        <Link
+                        <Link prefetch={false}
                           href={`/blog/${related.slug}`}
                           className="group relative block overflow-hidden rounded-xl border border-border bg-card p-4"
                         >

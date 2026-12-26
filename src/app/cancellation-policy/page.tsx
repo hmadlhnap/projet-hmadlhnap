@@ -111,7 +111,7 @@ export default function CancellationPolicyPage(): React.JSX.Element {
           <Block title="How to book">
             <p>
               Tell us which tour you like by WhatsApp, email or our{" "}
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
               >

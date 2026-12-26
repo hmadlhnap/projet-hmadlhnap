@@ -43,7 +43,7 @@ export default function HeroSection(): React.JSX.Element {
 
             {/* CTA buttons */}
             <div className="mt-16 flex items-center justify-center gap-4">
-              <Link
+              <Link prefetch={false}
                 href="/destinations"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary-hover p-3 sm:px-7 sm:py-3.5  text-sm font-bold text-primary-foreground shadow-lg transition-colors "
               >
@@ -51,7 +51,7 @@ export default function HeroSection(): React.JSX.Element {
                 Private Tours
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="/shared-group-tours"
                 className="inline-flex items-center gap-2 rounded-lg border border-white/70 bg-white/5 p-3 sm:px-7 sm:py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >

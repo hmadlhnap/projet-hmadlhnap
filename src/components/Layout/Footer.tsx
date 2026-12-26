@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="mx-auto grid max-w-7xl gap-12 sm:gap-14 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr] lg:gap-10">
           {/* BRAND */}
           <div>
-            <Link
+            <Link prefetch={false}
               href="/"
               aria-label="Marrakech Package - Home"
               className="group inline-flex items-center gap-4"

@@ -37,7 +37,7 @@ function Toptours({ tours }: { tours: TourCardType[] }) {
 
             {/* CTA */}
             <div className="mt-12 flex justify-center">
-              <Link
+              <Link prefetch={false}
                 href="/destinations"
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-background px-7 py-3.5 text-sm font-bold text-primary transition duration-300 hover:bg-primary hover:text-primary-foreground"
               >

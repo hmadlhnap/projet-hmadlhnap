@@ -31,7 +31,7 @@ export default function BlogPagination({currentPage,totalPages,}: BlogPagination
   return (
     <nav aria-label="Blog pagination" className="mt-16 flex items-center justify-between gap-4 pt-8">
       {hasPreviousPage ? (
-        <Link
+        <Link prefetch={false}
           href={getPageUrl(currentPage - 1)}
           rel="prev"
           className={baseButtonClasses}
@@ -52,7 +52,7 @@ export default function BlogPagination({currentPage,totalPages,}: BlogPagination
       </p>
 
       {hasNextPage ? (
-        <Link
+        <Link prefetch={false}
           href={getPageUrl(currentPage + 1)}
           rel="next"
           className={baseButtonClasses}

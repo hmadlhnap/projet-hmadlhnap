@@ -267,7 +267,7 @@ export default async function SharedGroupPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link
+              <Link prefetch={false}
                 href="#shared-tours"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
               >
@@ -275,7 +275,7 @@ export default async function SharedGroupPage() {
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-heading transition hover:bg-muted"
               >
@@ -308,7 +308,7 @@ export default async function SharedGroupPage() {
               </div>
 
               <div className="mt-10 text-center">
-                <Link
+                <Link prefetch={false}
                   href="/destinations"
                   className="inline-flex items-center gap-2 rounded-lg border border-primary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
                 >

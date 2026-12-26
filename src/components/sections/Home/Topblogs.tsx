@@ -37,7 +37,7 @@ export default function TopBlogs({posts,}: TopBlogsProps): React.JSX.Element | n
         </div>
 
         <div className="mt-8 text-center">
-          <Link
+          <Link prefetch={false}
             href="/blog"
             className="inline-flex min-h-11 items-center  px-1 text-sm font-semibold text-heading transition hover:border-primary hover:text-primary"
           >

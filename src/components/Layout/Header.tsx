@@ -166,7 +166,7 @@ function TopUtilityBar(): React.JSX.Element {
 
 function Logo({ onClick }: { onClick?: () => void }): React.JSX.Element {
   return (
-    <Link
+    <Link prefetch={false}
       href="/"
       onClick={onClick}
       className="group flex shrink-0 items-center focus-visible:outline-none"
@@ -189,7 +189,7 @@ function Logo({ onClick }: { onClick?: () => void }): React.JSX.Element {
 
 function BookNowButton({ onClick,}: { onClick?: () => void;}): React.JSX.Element {
   return (
-    <Link
+    <Link prefetch={false}
       href="/contact"
       onClick={onClick}
       className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -242,7 +242,7 @@ function DesktopNav({ pathname }: { pathname: string }): React.JSX.Element {
         const isActive = isLinkActive(pathname, link.href);
 
         return (
-          <Link
+          <Link prefetch={false}
             key={link.href}
             href={link.href}
             aria-current={isActive ? "page" : undefined}
@@ -279,7 +279,7 @@ function MobileNav({
 
           return (
             <li key={link.href}>
-              <Link
+              <Link prefetch={false}
                 href={link.href}
                 onClick={onCloseMobileMenu}
                 aria-current={isActive ? "page" : undefined}

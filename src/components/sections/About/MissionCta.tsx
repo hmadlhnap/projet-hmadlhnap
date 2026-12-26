@@ -57,7 +57,7 @@ export default function MissionCta(): React.JSX.Element {
             today and our local team will craft an itinerary just for you.
           </p>
 
-          <Link
+          <Link prefetch={false}
             href="/contact"
             className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground"
           >

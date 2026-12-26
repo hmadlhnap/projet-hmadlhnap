@@ -124,7 +124,7 @@ export default function ItineraryActivities({
               <h2 className="mt-2 text-2xl font-bold text-heading">
                 Book Your Experience
               </h2>
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="group mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary p-3 text-sm font-bold text-primary-foreground"
               >
