@@ -5,6 +5,7 @@ import FaqItem from "@/components/ui/FaqItem";
 
 type FaqDayTripProps = {
   faq: string;
+  tripType?: "day trip" | "tour";
 };
 
 type FaqData = {
@@ -38,7 +39,10 @@ function parseFaq(faq: string): FaqData[] {
   return items;
 }
 
-export default function FaqDayTrip({ faq }: FaqDayTripProps) {
+export default function FaqDayTrip({
+  faq,
+  tripType = "day trip",
+}: FaqDayTripProps) {
   const faqItems = parseFaq(faq);
 
   const [openIndex, setOpenIndex] = useState<number | null>(-1);
@@ -59,7 +63,7 @@ export default function FaqDayTrip({ faq }: FaqDayTripProps) {
           </h2>
 
           <p className="mt-4 text-base leading-7 text-text-secondary">
-            Find answers to common questions about this day trip,
+            Find answers to common questions about this {tripType},
             transportation, schedules and booking.
           </p>
         </div>

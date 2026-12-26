@@ -188,7 +188,7 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
           </div>
         </section>
       ) : null}
-      <FaqDayTrip faq={acf.faq} />
+      <FaqDayTrip faq={acf.faq} tripType="tour" />
       <RelatedTours tours={relatedTours} />
       <ContactSection />
       <WhatsAppBar
