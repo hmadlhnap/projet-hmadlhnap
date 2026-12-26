@@ -24,6 +24,9 @@ export function createTourJsonLd(tour: WordPressTour) {
   const description = acf.seo_description?.trim() || acf.hero_description?.trim() || htmlToText(tour.excerpt.rendered);
 
   const heroImage = getTourImage(acf.hero_image);
+  // Only the price visitors already see on the page; tours without one get no offer.
+  const price = Number(acf.price);
+  const hasPrice = Number.isFinite(price) && price > 0;
   const faqItems = parseFaq(acf.faq);
 
   const faqQuestions = faqItems.map((item) => ({
@@ -117,6 +120,26 @@ export function createTourJsonLd(tour: WordPressTour) {
     ...(acf.experience
       ? {
           touristType: acf.experience,
+        }
+      : {}),
+
+    ...(hasPrice
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: pageUrl,
+            price,
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price,
+              priceCurrency: "EUR",
+              unitText: "per person",
+            },
+            seller: {
+              "@id": ORGANIZATION_ID,
+            },
+          },
         }
       : {}),
   });
