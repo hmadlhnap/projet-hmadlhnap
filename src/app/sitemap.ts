@@ -61,6 +61,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${SITE_URL}/cancellation-policy`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 
   /* =========================================================

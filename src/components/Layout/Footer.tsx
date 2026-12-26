@@ -13,6 +13,7 @@ const QUICK_LINKS = [
   { href: "/about", label: "About Us" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact Us" },
+  { href: "/cancellation-policy", label: "Cancellation Policy" },
 ];
 
 const CONTACT_INFO = [

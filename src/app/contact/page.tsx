@@ -112,7 +112,7 @@ const SITE = {
    {
      question: "Which payment methods do you accept?",
      answer:
-       "We accept cash, bank transfers, and major credit cards. A small deposit secures your booking, with the balance payable before or at the start of your tour.",
+       "We accept cash, bank transfers, major credit cards, and PayPal. A small deposit secures your booking, with the balance payable before or at the start of your tour.",
    },
    {
      question: "Which languages do your guides speak?",

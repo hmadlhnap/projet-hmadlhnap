@@ -20,6 +20,7 @@ The WordPress CMS at cms.marrakechpackage.com is used only as the content manage
 - [Morocco Travel Blog](https://marrakechpackage.com/blog): Morocco travel guides, Marrakech advice, destination information, activities, markets, culture, and tour-planning content.
 - [About Marrakech Package](https://marrakechpackage.com/about): Information about Marrakech Package and its Morocco travel services.
 - [Contact Marrakech Package](https://marrakechpackage.com/contact): Contact information and trip inquiry options.
+- [Booking and Cancellation Policy](https://marrakechpackage.com/cancellation-policy): How booking, deposits and cancellations work.
 
 ## Private Morocco Tours
 
