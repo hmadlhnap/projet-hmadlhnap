@@ -14,6 +14,7 @@ const QUICK_LINKS = [
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact Us" },
   { href: "/cancellation-policy", label: "Cancellation Policy" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
 ];
 
 const CONTACT_INFO = [
