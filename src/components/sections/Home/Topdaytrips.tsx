@@ -24,7 +24,7 @@ export default async function TopDayTrips({ dayTrips, activities }: TopDayTripsP
             className="mt-2 text-3xl font-bold leading-tight text-heading sm:text-4xl lg:text-5xl"
           >
             Best Day Trips &{" "}
-            <span className="text-primary">Activities Marrakech</span>
+            <span className="text-primary">Activities in Marrakech</span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-text-secondary sm:text-lg">

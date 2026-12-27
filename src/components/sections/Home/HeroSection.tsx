@@ -10,7 +10,7 @@ export default function HeroSection(): React.JSX.Element {
       <div className="relative min-h-[560px] w-full  overflow-hidden lg:min-h-[620px]">
         <Image
           src="/images/benhdou.jpeg"
-          alt="Koutoubia Mosque and Jemaa el-Fnaa square in Marrakech at sunset"
+          alt="Ait Ben Haddou, the old fortified village on the road from Marrakech to the Sahara"
           fill
           priority
           fetchPriority="high"

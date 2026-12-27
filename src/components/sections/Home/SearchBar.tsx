@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, MapPin, Search, User } from "lucide-react";
+import { Calendar, Clock, MapPin, Search, User } from "lucide-react";
 
-const WHATSAPP_NUMBER = "212642618936"; // chiffres uniquement, sans "+" ni espaces
+import { createWhatsAppUrl } from "@/lib/contact";
+import { formatDate, getToday } from "@/lib/dates";
+
+const NOT_DECIDED = "Not decided yet";
 
 const DESTINATIONS = [
   "Where to?",
@@ -27,19 +30,20 @@ const GUESTS = ["1 Guest", "2 Guests", "3 Guests", "4 Guests", "5+ Guests"];
 export default function SearchBar(): React.JSX.Element {
   const [destination, setDestination] = useState(DESTINATIONS[0]);
   const [duration, setDuration] = useState(DURATIONS[0]);
+  const [date, setDate] = useState("");
   const [guests, setGuests] = useState(GUESTS[1]);
 
   const handleSearch = (): void => {
     const message =
       `Hello Marrakech Package team,\n\n` +
       `I would like to request more information about a Morocco tour with the following details:\n\n` +
-      `• Destination: ${destination}\n` +
-      `• Duration: ${duration}\n` +
+      `• Destination: ${destination === DESTINATIONS[0] ? NOT_DECIDED : destination}\n` +
+      `• Duration: ${duration === DURATIONS[0] ? NOT_DECIDED : duration}\n` +
+      `• Travel date: ${date ? formatDate(date) : NOT_DECIDED}\n` +
       `• Number of guests: ${guests}\n\n` +
       `Could you please share availability and pricing? Thank you.`;
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank");
+    window.open(createWhatsAppUrl(message), "_blank");
   };
 
   return (
@@ -56,12 +60,34 @@ export default function SearchBar(): React.JSX.Element {
         <Divider />
 
         <SearchField
-          icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
+          icon={<Clock className="h-5 w-5" aria-hidden="true" />}
           label="Duration"
           value={duration}
           options={DURATIONS}
           onChange={setDuration}
         />
+
+        <Divider />
+
+        <label className="flex flex-1 cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-muted">
+          <span className="shrink-0 text-primary">
+            <Calendar className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-text-secondary">
+              Travel date
+            </span>
+            <input
+              type="date"
+              value={date}
+              onFocus={(event) => {
+                event.currentTarget.min = getToday();
+              }}
+              onChange={(event) => setDate(event.target.value)}
+              className="w-full min-w-0 cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold text-heading focus:outline-none focus:ring-0"
+            />
+          </span>
+        </label>
 
         <Divider />
 

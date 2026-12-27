@@ -15,8 +15,8 @@ const FEATURES: Feature[] = [
   },
   {
     icon: <Tag className="h-6 w-6" aria-hidden="true" />,
-    title: "Best Price Guarantee",
-    description: "The best prices with no hidden fees",
+    title: "Clear Prices",
+    description: "You know the price before you book",
   },
   {
     icon: <FaWhatsapp className="h-6 w-6" aria-hidden="true" />,

@@ -53,7 +53,7 @@ const options: TourOption[] = [
       "Fixed departure dates",
       "Meet travelers from around the world",
     ],
-    ctaLabel: "View Share Group",
+    ctaLabel: "View Shared Tours",
     ctaHref: "/shared-group-tours",
   },
 ];

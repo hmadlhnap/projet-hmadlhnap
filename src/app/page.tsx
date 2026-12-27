@@ -95,8 +95,8 @@ const FAQ_IDS = [
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://marrakechpackage.com";
 
-const HOME_TITLE = "Morocco Tour Guide | Marrakech Tours & Desert Trips";
-const HOME_DESCRIPTION = "Marrakech Package offers private Morocco tours, shared group tours, Sahara desert trips, day trips from Marrakech and local activities across Morocco.";
+const HOME_TITLE = "Morocco Tour Packages & Desert Tours | Marrakech Package";
+const HOME_DESCRIPTION = "Private and shared Morocco tour packages from Marrakech: Sahara desert tours, day trips and custom trips with a local team. Get a free quote on WhatsApp.";
 
 
 export const metadata: Metadata = {
