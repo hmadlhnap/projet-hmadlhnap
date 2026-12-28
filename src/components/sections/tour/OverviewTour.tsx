@@ -35,6 +35,12 @@ export default function OverviewTour({
                 [&_p]:m-0
                 [&_strong]:font-semibold
                 [&_strong]:text-text-main
+
+                [&_a]:font-semibold
+                [&_a]:text-primary
+                [&_a]:underline
+                [&_a]:underline-offset-2
+                [&_a:hover]:text-primary-hover
               "
               dangerouslySetInnerHTML={{
                 __html: overviewContent,
