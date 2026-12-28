@@ -15,6 +15,7 @@ import {
 } from "@/lib/blogs";
 import BlogPostJsonLd from "@/components/seo/BlogPostJsonLd";
 import { getBlogImage } from "@/data/blogImages";
+import { addTourBox } from "@/data/blogTours";
 
 
 const SITE_URL =process.env.NEXT_PUBLIC_SITE_URL || "https://marrakechpackage.com";
@@ -96,7 +97,10 @@ export default async function BlogPostPage({params,}: {params: Promise<{ slug: s
   const title = htmlToText(post.title.rendered);
   const category = getPostCategories(post)[0];
   const keywords = getPostKeywords(post);
-  const content = normalizeInternalLinks(post.content.rendered);
+  const content = addTourBox(
+    slug,
+    normalizeInternalLinks(post.content.rendered),
+  );
 
   return (
     <>

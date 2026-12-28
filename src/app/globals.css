@@ -254,6 +254,38 @@ html,body {
   color: hsl(var(--primary-hover));
 }
 
+/* Encadré des circuits à réserver */
+.blog-content .tour-box {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid hsl(var(--border));
+  border-left: 4px solid hsl(var(--primary));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+}
+
+.blog-content .tour-box p {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.blog-content .tour-box ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-content .tour-box li {
+  margin-top: 0.75rem;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.blog-content .tour-box span {
+  display: block;
+  font-size: 0.9375rem;
+}
+
 /* Gras */
 .blog-content strong {
   color: hsl(var(--heading));
