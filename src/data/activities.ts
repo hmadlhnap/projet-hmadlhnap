@@ -102,32 +102,30 @@ export const activities: Activity[] = [
 
     slug: "air-balloon-ride-marrakech",
 
-    title: "Air Balloon Ride Marrakech",
+    title: "Hot Air Balloon Marrakech",
 
     badge: "HOT AIR BALLOON",
 
     shortDescription:
-      "Fly above Marrakech at sunrise with views of the Atlas Mountains, palm groves and surrounding countryside, followed by a traditional Moroccan breakfast.",
+      "Fly in a hot air balloon near Marrakech at sunrise. See the Atlas Mountains, palm groves and villages from above for about 1 hour, then enjoy a Moroccan breakfast.",
 
     seo: {
-      title: "Air Balloon Ride Marrakech | Hot Air Balloon Experience",
+      title: "Hot Air Balloon Marrakech | Sunrise Flight & Breakfast",
 
       description:
-        "Book an air balloon ride Marrakech experience with sunrise views, Atlas Mountains scenery, hotel pickup, professional pilot and Moroccan breakfast.",
+        "Hot air balloon Marrakech: about 1 hour in the air at sunrise, Atlas Mountains views, hotel pick-up and Moroccan breakfast. See who can fly and what to wear.",
 
       keywords: [
-        "air balloon ride marrakech",
         "hot air balloon marrakech",
+        "air balloon ride marrakech",
         "marrakech balloon ride",
         "morocco hot air balloon",
-        "fun things to do in marrakech",
-        "morocco hot air balloons",
       ],
     },
 
     heroImage: {
       src: "/activities/ballon1.webp",
-      alt: "Air balloon ride Marrakech at sunrise with Atlas Mountains views",
+      alt: "Hot air balloon near Marrakech at sunrise with the Atlas Mountains behind",
     },
 
     contentImage: {
@@ -181,16 +179,16 @@ export const activities: Activity[] = [
     overviewTitle: "About This Experience",
 
     overview: [
-      "See the Marrakech countryside from above during an early-morning hot air balloon flight. The experience combines sunrise views, open landscapes, palm groves and distant views of the Atlas Mountains.",
+      "A hot air balloon in Marrakech flies very early, when the air is cool and calm. You leave your hotel before the sun is up and see the first light from the sky, with the Atlas Mountains on one side and palm groves and villages below you.",
 
-      "The activity begins with an early pickup from Marrakech and transportation to the launch area. After meeting the flight team and receiving a safety briefing, watch the balloon preparation before take-off.",
+      "We pick you up in Marrakech and drive you to the launch area outside the city. The team explains the safety rules, and you can watch how they fill the balloon with hot air.",
 
-      "During the flight, travel above rural landscapes and traditional villages outside Marrakech. Flight direction and landing location depend on wind and operating conditions.",
+      "The flight takes about 1 hour. Nobody can choose the direction, because the balloon goes where the wind goes. This is why every flight is different.",
 
-      "After landing, continue the experience with a traditional Moroccan breakfast before transportation back to Marrakech.",
+      "After the landing you have a Moroccan breakfast and tea and receive a flight certificate. Then we drive you back. You are free for the rest of the day, because the whole morning takes only 3 to 4 hours.",
     ],
 
-    itineraryTitle: "Air Balloon Ride Marrakech Itinerary",
+    itineraryTitle: "How the Morning Goes",
 
     itinerary: [
       {
@@ -243,15 +241,85 @@ export const activities: Activity[] = [
       "Services not mentioned in the included section",
     ],
 
+    guideSections: [
+      {
+        title: "Can Everybody Fly?",
+        intro:
+          "Most people can. You stand in the basket for the whole flight and climb over its side to get in, so you need to feel well that day. Some guests must ask first.",
+        items: [
+          {
+            name: "Children",
+            text: "Tell us their age and height before you book. The balloon team decides if they can fly.",
+          },
+          {
+            name: "Pregnant guests",
+            text: "Balloon flights are normally not advised during pregnancy, because a landing can be bumpy.",
+          },
+          {
+            name: "Back, knee or heart problems",
+            text: "Ask your doctor first and tell us, so we can check with the team.",
+          },
+          {
+            name: "Fear of heights",
+            text: "The balloon moves slowly and the basket has high sides, but only you know how you feel. Tell us if you are not sure.",
+          },
+        ],
+      },
+      {
+        title: "What to Wear and Bring",
+        items: [
+          {
+            name: "Warm clothes",
+            text: "It is cold before sunrise, also in spring. Wear layers that you can take off later.",
+          },
+          {
+            name: "Flat, closed shoes",
+            text: "You walk on open ground before and after the flight, and the basket is not a place for heels or sandals.",
+          },
+          {
+            name: "A phone or a small camera",
+            text: "Leave big bags at the hotel, because there is not much space in the basket.",
+          },
+        ],
+      },
+      {
+        title: "Good to Know Before You Book",
+        items: [
+          {
+            name: "Choose an early day of your trip",
+            text: "If the wind is too strong, the flight does not go. With free days after it, you can try again.",
+          },
+          {
+            name: "Don't plan a long trip for the same morning",
+            text: "The exact end depends on where the balloon lands. The afternoon is a better time for your next plan.",
+          },
+        ],
+        links: [
+          {
+            label: "Marrakech guided tour in the Medina",
+            href: "/activities/marrakech-tour-guide",
+          },
+          {
+            label: "Day trips from Marrakech",
+            href: "/day-trips",
+          },
+          {
+            label: "3-day desert tour from Marrakech",
+            href: "/tours/3-day-sahara-desert-tour-from-marrakech-to-merzouga",
+          },
+        ],
+      },
+    ],
+
     faq: [
       {
         question:
-          "How long does the Air Balloon Ride Marrakech experience last?",
+          "How long does the hot air balloon experience in Marrakech take?",
         answer:
           "The complete experience generally lasts around 3 to 4 hours, including pickup, transfer, flight preparation, the balloon ride, breakfast and return transportation.",
       },
       {
-        question: "What time does the hot air balloon activity start?",
+        question: "What time does the balloon flight start?",
         answer:
           "Pickup takes place early in the morning before sunrise. The exact departure time varies according to the season and is confirmed before the activity.",
       },

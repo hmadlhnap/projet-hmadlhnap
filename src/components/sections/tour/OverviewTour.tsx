@@ -34,6 +34,36 @@ export default function OverviewTour({
 
                 [&_p]:mb-4
                 [&_p:last-child]:mb-0
+                [&_h3]:mt-8
+                [&_h3]:text-2xl
+                [&_h3]:font-bold
+                [&_h3]:leading-tight
+                [&_h3]:text-heading
+
+                [&_ul]:list-disc
+                [&_ul]:space-y-2
+                [&_ul]:pl-5
+                [&_li::marker]:text-primary
+
+                [&_table]:w-full
+                [&_table]:border-collapse
+                [&_table]:text-left
+                [&_table]:text-sm
+                [&_table]:leading-6
+                sm:[&_table]:text-base
+                [&_th]:border-b-2
+                [&_th]:border-border
+                [&_th]:py-3
+                [&_th]:pr-4
+                [&_th]:align-bottom
+                [&_th]:font-semibold
+                [&_th]:text-text-main
+                [&_td]:border-b
+                [&_td]:border-border
+                [&_td]:py-3
+                [&_td]:pr-4
+                [&_td]:align-top
+
                 [&_strong]:font-semibold
                 [&_strong]:text-text-main
 

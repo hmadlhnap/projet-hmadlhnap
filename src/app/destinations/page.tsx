@@ -89,14 +89,15 @@ export default async function ToursPage() {
             </p>
 
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-heading sm:text-5xl">
-              Explore All Our
+              Private
               <span className="block text-primary">Morocco Tours</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-text-secondary sm:text-lg">
-              Discover private desert journeys, cultural experiences and
-              tailor-made tours departing from Morocco&apos;s most popular
-              cities.
+              On our private Morocco tours, the car and the driver are only for
+              your group. Choose a tour from Marrakech, Fes, Casablanca or
+              Tangier, from 2 days to 2 weeks. You can change the route, the
+              hotels and the stops with us.
             </p>
           </div>
 
