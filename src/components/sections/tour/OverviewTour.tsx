@@ -32,7 +32,8 @@ export default function OverviewTour({
                 leading-8
                 text-text-secondary
 
-                [&_p]:m-0
+                [&_p]:mb-4
+                [&_p:last-child]:mb-0
                 [&_strong]:font-semibold
                 [&_strong]:text-text-main
 
