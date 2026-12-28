@@ -113,17 +113,17 @@ export default function TourFacts({
 
         <dl className="mt-5 grid gap-x-6 rounded-xl border border-border bg-card px-5 sm:grid-cols-2">
           {facts.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex items-start gap-3 py-4">
-              <Icon
-                aria-hidden="true"
-                className="mt-0.5 size-5 shrink-0 text-primary"
-              />
-              <div>
-                <dt className="font-semibold text-heading">{label}</dt>
-                <dd className="mt-0.5 text-base leading-7 text-text-secondary">
-                  {value}
-                </dd>
-              </div>
+            <div key={label} className="py-4">
+              <dt className="flex items-center gap-3 font-semibold text-heading">
+                <Icon
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-primary"
+                />
+                {label}
+              </dt>
+              <dd className="mt-0.5 pl-8 text-base leading-7 text-text-secondary">
+                {value}
+              </dd>
             </div>
           ))}
         </dl>

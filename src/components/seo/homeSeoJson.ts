@@ -5,14 +5,17 @@ type HomeFaq = {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://marrakechpackage.com";
 const SITE_NAME = "Marrakech Package";
-const HOME_TITLE = "Marrakech Package | Morocco Travel Guide";
-const HOME_DESCRIPTION ="Marrakech Package offers private Morocco tours, shared group tours, Sahara desert trips, day trips from Marrakech and local activities across Morocco.";
+const COMPANY_DESCRIPTION =
+  "Marrakech Package is a local tour company in Marrakech with private and shared Morocco tours, Sahara desert trips, day trips and activities.";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const WEBPAGE_ID = `${SITE_URL}/#webpage`;
 
-export function createHomeJsonLd(faqs: HomeFaq[]) {
+export function createHomeJsonLd(
+  faqs: HomeFaq[],
+  page: { title: string; description: string },
+) {
     
   const faqNodes = faqs.map((faq, index) => ({
     "@type": "Question",
@@ -28,12 +31,11 @@ export function createHomeJsonLd(faqs: HomeFaq[]) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "TravelAgency",
         "@id": ORGANIZATION_ID,
         name: SITE_NAME,
         url: SITE_URL,
-        description: HOME_DESCRIPTION,
-        additionalType: "https://schema.org/TravelAgency",
+        description: COMPANY_DESCRIPTION,
         logo: `${SITE_URL}/images/logofooter.jpeg`,
         telephone: "+212642618936",
         email: "info@marrakechpackage.com",
@@ -111,7 +113,7 @@ export function createHomeJsonLd(faqs: HomeFaq[]) {
         "@id": WEBSITE_ID,
         url: SITE_URL,
         name: SITE_NAME,
-        description: HOME_DESCRIPTION,
+        description: COMPANY_DESCRIPTION,
         inLanguage: "en",
         publisher: {
           "@id": ORGANIZATION_ID,
@@ -121,8 +123,8 @@ export function createHomeJsonLd(faqs: HomeFaq[]) {
         "@type": "WebPage",
         "@id": WEBPAGE_ID,
         url: SITE_URL,
-        name: HOME_TITLE,
-        description: HOME_DESCRIPTION,
+        name: page.title,
+        description: page.description,
         inLanguage: "en",
         isPartOf: {
           "@id": WEBSITE_ID,

@@ -1,3 +1,4 @@
+import { getBlogImage } from "@/data/blogImages";
 import { WordPressPost, getPostSeoDescription, htmlToText } from "@/lib/blogs";
 
 export default function BlogPostJsonLd({post,siteUrl,}: {post: WordPressPost;siteUrl: string;}): React.JSX.Element {
@@ -9,12 +10,7 @@ export default function BlogPostJsonLd({post,siteUrl,}: {post: WordPressPost;sit
     "@id": `${siteUrl}/blog/${post.slug}/#article`,
     headline: htmlToText(post.title.rendered).slice(0, 110),
     description: getPostSeoDescription(post),
-    image: {
-      "@type": "ImageObject",
-      url: `${siteUrl}/images/hero.jpeg`,
-      width: 1200,
-      height: 630,
-    },
+    image: new URL(getBlogImage(post), siteUrl).toString(),
     datePublished: post.date,
     dateModified,
     url: `${siteUrl}/blog/${post.slug}`,
@@ -24,12 +20,14 @@ export default function BlogPostJsonLd({post,siteUrl,}: {post: WordPressPost;sit
       "@id": `${siteUrl}/blog/${post.slug}`,
     },
     author: {
-      "@type": "Organization",
-      name: "Marrakech Package",
-      url: siteUrl,
+      "@type": "Person",
+      name: "Ahmed",
+      jobTitle: "Founder of Marrakech Package",
+      url: `${siteUrl}/about`,
     },
     publisher: {
       "@type": "TravelAgency",
+      "@id": `${siteUrl}/#organization`,
       name: "Marrakech Package",
       logo: {
         "@type": "ImageObject",

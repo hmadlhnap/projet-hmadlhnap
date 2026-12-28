@@ -156,7 +156,10 @@ export default async function Home() {
   ]);
 
   const topBlogPosts = blogData.posts;
-   const jsonLd = createHomeJsonLd(FAQ_IDS);
+   const jsonLd = createHomeJsonLd(FAQ_IDS, {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  });
 
   return (
     <>

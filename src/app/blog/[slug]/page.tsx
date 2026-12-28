@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft,Calendar, Tag } from "lucide-react";
+import { ArrowLeft,Calendar, Tag, UserRound } from "lucide-react";
 import {
   getBlogPostBySlug,
   getBlogPostSlugs,
@@ -14,6 +14,7 @@ import {
   normalizeInternalLinks,
 } from "@/lib/blogs";
 import BlogPostJsonLd from "@/components/seo/BlogPostJsonLd";
+import { getBlogImage } from "@/data/blogImages";
 
 
 const SITE_URL =process.env.NEXT_PUBLIC_SITE_URL || "https://marrakechpackage.com";
@@ -54,14 +55,14 @@ export async function generateMetadata({params,}: {params: Promise<{ slug: strin
       publishedTime: post.date,
       modifiedTime: post.modified,
       images: [
-        { url: "/images/hero.jpeg", width: 1200, height: 630, alt: title },
+        { url: getBlogImage(post), alt: title },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/hero.jpeg"],
+      images: [getBlogImage(post)],
     },
   };
 }
@@ -124,6 +125,23 @@ export default async function BlogPostPage({params,}: {params: Promise<{ slug: s
                       aria-hidden="true"
                     />
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <UserRound
+                      className="h-4 w-4 text-primary"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      By{" "}
+                      <Link
+                        prefetch={false}
+                        href="/about"
+                        rel="author"
+                        className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
+                      >
+                        Ahmed
+                      </Link>
+                    </span>
                   </span>
                   {category && (
                     <span className="inline-flex items-center gap-1.5">
