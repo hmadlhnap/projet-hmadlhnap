@@ -1,4 +1,5 @@
 import "server-only";
+import { decodeEntities } from "@/lib/entities";
 import { fetchWordPress } from "@/lib/wordpress-fetch";
 
 export interface WordPressRendered {
@@ -195,17 +196,12 @@ export function htmlToText(value: string | null | undefined): string {
     return "";
   }
 
-  return value
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&#8217;/g, "’")
-    .replace(/&#038;/g, "&")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#039;|&apos;/gi, "'")
-    .replace(/&hellip;/gi, "…")
+  return decodeEntities(
+    value
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " "),
+  )
     .replace(/\s+/g, " ")
     .trim();
 }

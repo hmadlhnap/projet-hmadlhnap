@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import FaqItem from "@/components/ui/FaqItem";
+import { decodeEntities } from "@/lib/entities";
 
 type FaqDayTripProps = {
   faq: string;
@@ -14,12 +15,7 @@ type FaqData = {
 };
 
 function cleanText(value: string): string {
-  return value
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#039;|&apos;/gi, "'")
+  return decodeEntities(value.replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 }

@@ -1,4 +1,5 @@
 import "server-only";
+import { decodeEntities } from "@/lib/entities";
 import { fetchWordPress } from "@/lib/wordpress-fetch";
 
 export interface WordPressRendered {
@@ -131,15 +132,12 @@ function createDayTripUrl(parameters: Record<string, string>): URL | null {
 ========================================================= */
 
 export function htmlToText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#039;|&apos;/gi, "'")
-    .replace(/&hellip;/gi, "…")
+  return decodeEntities(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " "),
+  )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -372,7 +370,7 @@ export function parseFaq(html: string): { question: string; answer: string }[] {
 
   const paragraphs = html
     .split(/<\/p>/i)
-    .map((p) => p.replace(/<[^>]+>/g, "").trim())
+    .map((p) => decodeEntities(p.replace(/<[^>]+>/g, "")).trim())
     .filter((p) => p.length > 0);
 
   const faqs: { question: string; answer: string }[] = [];

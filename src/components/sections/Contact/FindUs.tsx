@@ -20,8 +20,8 @@ export default function FindUs(): React.JSX.Element {
           </h2>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary sm:text-base">
-            Our office is based in Marrakech, but our tours cover every corner
-            of Morocco—from the Sahara Desert to Chefchaouen, Fes, Casablanca,
+            We are based in Marrakech, but our tours cover every corner of
+            Morocco—from the Sahara Desert to Chefchaouen, Fes, Casablanca,
             and beyond.
           </p>
         </div>
