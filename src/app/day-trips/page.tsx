@@ -3,39 +3,42 @@ import ContactSection from "@/components/sections/Home/ContactSection";
 import { getCarteDayTrip } from "@/lib/daytrips";
 import type { Metadata } from "next";
 import Link from "next/link";
+import BookingSteps from "@/components/ui/BookingSteps";
+import CompareTable, { type CompareRow } from "@/components/ui/CompareTable";
 import FaqList from "@/components/ui/FaqList";
+import { PRIVATE_TOUR, SHARED_TOUR } from "@/lib/tourFacts";
 import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
-const GUIDE = [
+const TRIP_ROWS: CompareRow[] = [
   {
-    name: "Ourika Valley",
+    label: "Ourika Valley",
     href: "/day-trips/ourika-valley-day-trip-from-marrakech",
-    text: "The closest choice, with a river valley, Berber villages and mountain views. Good for families.",
+    cells: ["1 to 1.5 h", "8:30 to 17:30", "Families and an easy day: river, Berber villages and waterfalls"],
   },
   {
-    name: "Imlil",
+    label: "Imlil",
     href: "/day-trips/imlil-day-trip-from-marrakech",
-    text: "A mountain village at the foot of the High Atlas, for walkers and quiet landscapes.",
+    cells: ["1.5 to 2 h", "From 8:00, back in the evening", "Walking and quiet mountain views in the High Atlas"],
   },
   {
-    name: "Ouzoud Waterfalls",
+    label: "Ouzoud Waterfalls",
     href: "/day-trips/ouzoud-waterfalls-day-trip-from-marrakech",
-    text: "High waterfalls with viewpoints and free time to walk around.",
+    cells: ["2.5 to 3 h", "8:00 to 19:00", "High waterfalls, viewpoints and a small boat ride if you like"],
   },
   {
-    name: "Essaouira",
+    label: "Essaouira",
     href: "/day-trips/essaouira-day-trip-from-marrakech",
-    text: "An Atlantic port town with a walled medina, a fishing harbor and a beach.",
+    cells: ["About 3 h", "8:00 to 19:00", "The sea, fresh fish and a small old town"],
   },
   {
-    name: "Ait Ben Haddou",
+    label: "Ait Ben Haddou",
     href: "/day-trips/ait-ben-haddou-day-trip-from-marrakech",
-    text: "The UNESCO mud-brick village on the other side of the Atlas. A long day of about 12 to 13 hours.",
+    cells: ["3.5 to 4 h", "7:00 to 20:00 or later", "The famous mud-brick village, if you don't mind a long day"],
   },
   {
-    name: "Casablanca",
+    label: "Casablanca",
     href: "/day-trips/marrakech-to-casablanca-day-trip",
-    text: "A full day of about 12 hours with a local guide in the city.",
+    cells: ["2.5 to 3 h", "7:00 to 19:00", "Hassan II Mosque and the city, with a local guide"],
   },
 ];
 
@@ -61,6 +64,19 @@ const FAQS = [
       "Ourika Valley is the easiest because the drive is short. Essaouira is also a good choice if your children enjoy the beach.",
   },
   {
+    question: "What time do we leave?",
+    answer:
+      "Between 7:00 and 8:30, depending on the trip. If you want another time, tell us and we change it when the distance allows.",
+  },
+  {
+    question: "How many people can join a private day trip?",
+    answer: `Up to ${PRIVATE_TOUR.maxPeopleCar} people in a car, and 9 to ${PRIVATE_TOUR.maxPeopleMinibus} in a minibus. All ages can come.`,
+  },
+  {
+    question: "Can I cancel a day trip?",
+    answer: `Yes. You get your deposit back if you cancel ${SHARED_TOUR.cancelDays} days before or earlier.`,
+  },
+  {
     question: "Can I visit the Sahara Desert in one day?",
     answer:
       "No. The Merzouga dunes are too far for a day trip, so you need at least 2 days. For a desert landscape close to Marrakech, choose Agafay.",
@@ -68,11 +84,13 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: "Day Trips from Marrakech | Ourika, Ouzoud & Essaouira",
+  title: "Marrakech Excursions and Private Day Trips",
 
-  description: "Private day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca, with your own car and driver.",
+  description:
+    "Private Marrakech excursions with your own car and driver: Ourika, Imlil, Ouzoud, Essaouira, Ait Ben Haddou and Casablanca. Compare the hours and choose.",
 
   keywords: [
+    "Marrakech excursions",
     "day trips from Marrakech",
     "best day trips from Marrakech",
     "Marrakech day trips",
@@ -105,7 +123,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/day-trips",
     siteName: "Marrakech Package",
-    title: "Day Trips from Marrakech | Ourika, Ouzoud & Essaouira",
+    title: "Marrakech Excursions and Private Day Trips",
     description:"Explore day trips from Marrakech to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca.",
     images: [
       {
@@ -117,7 +135,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Day Trips from Marrakech | Ourika, Ouzoud & Essaouira",
+    title: "Marrakech Excursions and Private Day Trips",
     description:
       "Explore the best day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca.",
     images: ["/images/benhdou.jpeg"],
@@ -145,15 +163,15 @@ export default async function DayTripsPage() {
             id="day-trips-title"
             className="text-2xl font-bold leading-tight text-heading sm:text-3xl lg:text-4xl"
           >
-            Our Day Trips from <span className="text-primary">Marrakech</span>
+            Marrakech Excursions{" "}
+            <span className="text-primary">and Day Trips</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-4xl text-base leading-7 text-text-secondary">
-            Make the most of your stay with carefully planned day trips from
-            Marrakech to some of Morocco&apos;s most beautiful destinations.
-            Travel to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil,
-            Ait Ben Haddou and Casablanca while enjoying comfortable transport, authentic local
-            experiences and memorable scenery.
+            Our Marrakech excursions take you out of the city for one day. You
+            can go to the mountains, the waterfalls, the sea or a famous old
+            village, and you sleep in your own hotel at night. All our day trips
+            are private, so the car and the driver are only for your group.
           </p>
         </div>
 
@@ -176,30 +194,73 @@ export default async function DayTripsPage() {
           </div>
         )}
 
-        <div className="mx-auto max-w-4xl py-8">
+        <div className="mx-auto max-w-5xl py-8">
           <h2 className="text-center text-3xl font-bold text-heading sm:text-4xl">
             Which Day Trip Should You Choose?
           </h2>
 
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {GUIDE.map((item) => (
-              <li
-                key={item.href}
-                className="rounded-xl border border-border bg-card p-5"
-              >
-                <Link
-                  href={item.href}
-                  prefetch={false}
-                  className="font-semibold text-primary hover:text-primary-hover"
-                >
-                  {item.name}
-                </Link>
-                <p className="mt-1 text-sm leading-6 text-text-secondary">
-                  {item.text}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-7 text-text-secondary">
+            The hours in the car make the biggest difference. If it is hot or
+            you travel with small children, choose a short drive.
+          </p>
+
+          <CompareTable
+            firstColumn="Trip"
+            columns={["Drive each way", "Your day", "Good for"]}
+            rows={TRIP_ROWS}
+          />
+
+          <div className="mt-14 grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-bold text-heading">
+                What Is in the Price
+              </h2>
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-7 text-text-secondary marker:text-primary">
+                <li>Private car with air conditioning</li>
+                <li>Driver and fuel</li>
+                <li>Pick-up and drop-off in Marrakech</li>
+                <li>Free time at the place you visit</li>
+                <li>A local guide on the Casablanca trip</li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold text-heading">
+                What You Pay Extra
+              </h2>
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-7 text-text-secondary marker:text-primary">
+                <li>Lunch and drinks</li>
+                <li>Entrance tickets and boat rides</li>
+                <li>A local guide on the other trips, if you want one</li>
+                <li>Tips and personal things</li>
+              </ul>
+            </div>
+          </div>
+
+          <p className="mt-8 text-base leading-7 text-text-secondary">
+            Do you want to see the Sahara? One day is not enough. Look at our{" "}
+            <Link
+              href="/marrakech-tours"
+              prefetch={false}
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              tours from Marrakech
+            </Link>
+            , from 2 days. If you prefer to stay in the city, take a{" "}
+            <Link
+              href="/activities/marrakech-tour-guide"
+              prefetch={false}
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              guided tour of Marrakech
+            </Link>
+            .
+          </p>
+
+          <BookingSteps
+            title="How to Book a Day Trip"
+            kind="day-trip"
+            message="Hello Marrakech Package, I would like to book a day trip from Marrakech. The place, my date and number of people are: "
+          />
         </div>
 
         <FaqList title="Day Trips: Questions and Answers" faqs={FAQS} />
