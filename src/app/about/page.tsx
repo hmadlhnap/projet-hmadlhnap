@@ -79,7 +79,7 @@ const DIFFERENCES: Difference[] = [
     icon: <Map className="h-6 w-6" aria-hidden="true" />,
     title: "Tailor-Made Experiences",
     description:
-      "Every itinerary is customized to your travel style, interests, and budget.",
+      "Every private itinerary is made for your travel style, interests, and budget.",
   },
   {
     icon: <Tag className="h-6 w-6" aria-hidden="true" />,

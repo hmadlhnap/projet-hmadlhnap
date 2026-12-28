@@ -185,7 +185,7 @@ export default function CancellationPolicyPage(): React.JSX.Element {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition hover:bg-primary-hover"
               >
                 <MessageCircle aria-hidden="true" className="size-5" />
-                +212 642 618936
+                +212 642 618 936
               </a>
               <a
                 href="mailto:info@marrakechpackage.com"

@@ -263,7 +263,7 @@ export const activities: Activity[] = [
       {
         question: "How long is the actual balloon flight?",
         answer:
-          "The exact flight duration depends on weather, wind and operating conditions.",
+          "The flight lasts about 1 hour. The exact time depends on the weather and the wind.",
       },
       {
         question: "What happens if the weather is unsuitable?",
@@ -274,6 +274,11 @@ export const activities: Activity[] = [
         question: "Is breakfast included?",
         answer:
           "Yes. A traditional Moroccan breakfast is included after the balloon flight.",
+      },
+      {
+        question: "Who should ask before booking a balloon flight?",
+        answer:
+          "Please tell us before you book if you are pregnant, travel with small children or have a health problem. We check with the balloon team if you can fly.",
       },
     ],
   },
@@ -631,9 +636,9 @@ export const activities: Activity[] = [
     overview: [
       "Travel outside Marrakech toward the open landscapes of the Agafay Desert, where rocky hills and wide plains create a very different setting from the busy streets of the city.",
 
-      "The experience combines transportation from Marrakech with time in the desert environment, panoramic views and selected activities according to the package booked.",
+      "The experience combines transportation from Marrakech with time in the desert environment, panoramic views, a camel ride and the sunset.",
 
-      "A camel experience can be included as part of the visit, giving travelers time to cross part of the landscape at a slower pace before relaxing in the desert surroundings.",
+      "A camel ride is included, so you have time to cross part of the landscape at a slower pace before you relax in the desert.",
 
       "Later in the day, the changing light across the rocky terrain creates an ideal setting for sunset before returning to Marrakech.",
     ],
@@ -659,7 +664,7 @@ export const activities: Activity[] = [
       {
         title: "Camel Experience",
         description:
-          "Ride through part of the desert landscape by camel according to the activity package selected.",
+          "Ride through part of the desert landscape by camel. The ride is included.",
       },
       {
         title: "Sunset & Relaxation",
@@ -700,17 +705,17 @@ export const activities: Activity[] = [
       {
         question: "How long does the Agafay Desert experience last?",
         answer:
-          "The complete experience normally lasts several hours depending on transportation, selected activities and the package booked.",
+          "The complete experience lasts 4 to 6 hours, with the drive from Marrakech and back.",
       },
       {
         question: "Is hotel pickup included?",
         answer:
-          "Yes. Pickup and return transportation from Marrakech can be included according to the confirmed booking arrangements.",
+          "Yes. Hotel pick-up and the drive back to Marrakech are always included.",
       },
       {
         question: "Is camel riding included in Agafay?",
         answer:
-          "A camel experience can be included as part of the activity. The exact duration depends on the package selected.",
+          "Yes. The camel ride is always included.",
       },
       {
         question: "Is Agafay the same as the Sahara Desert?",

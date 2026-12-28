@@ -70,7 +70,7 @@ const FAQS = [
 export const metadata: Metadata = {
   title: "Day Trips from Marrakech | Ourika, Ouzoud & Essaouira",
 
-  description: "Explore the best day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil and Ait Ben Haddou with comfortable transport and local experiences.",
+  description: "Private day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca, with your own car and driver.",
 
   keywords: [
     "day trips from Marrakech",
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
     url: "/day-trips",
     siteName: "Marrakech Package",
     title: "Day Trips from Marrakech | Ourika, Ouzoud & Essaouira",
-    description:"Explore day trips from Marrakech to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil and Ait Ben Haddou.",
+    description:"Explore day trips from Marrakech to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca.",
     images: [
       {
         url: "/images/benhdou.jpeg",
@@ -119,7 +119,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Day Trips from Marrakech | Ourika, Ouzoud & Essaouira",
     description:
-      "Explore the best day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil and Ait Ben Haddou.",
+      "Explore the best day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca.",
     images: ["/images/benhdou.jpeg"],
   },
 };
@@ -151,8 +151,8 @@ export default async function DayTripsPage() {
           <p className="mx-auto mt-4 max-w-4xl text-base leading-7 text-text-secondary">
             Make the most of your stay with carefully planned day trips from
             Marrakech to some of Morocco&apos;s most beautiful destinations.
-            Travel to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil and
-            Ait Ben Haddou while enjoying comfortable transport, authentic local
+            Travel to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil,
+            Ait Ben Haddou and Casablanca while enjoying comfortable transport, authentic local
             experiences and memorable scenery.
           </p>
         </div>

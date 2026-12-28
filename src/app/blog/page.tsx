@@ -3,7 +3,7 @@ import BlogArchive from "@/components/sections/Blog/BlogArchive";
 import BlogArchiveJsonLd from "@/components/seo/BlogArchiveJsonLd";
 
 export const metadata: Metadata = {
-  title: "Morocco Travel Blog | Guides, Tips & Marrakech package",
+  title: "Morocco Travel Blog | Guides, Tips & Marrakech Package",
   description:
     "Explore Morocco travel guides, Marrakech tips, and destination stories from our local experts. Practical advice for planning an unforgettable Moroccan journey.",
   keywords: [

@@ -14,7 +14,7 @@ type NavLink = {
 
 
 const CONTACT = {
-  phone: "+212 642 618936",
+  phone: "+212 642 618 936",
   phoneHref: "tel:+212642618936",
   email: "info@marrakechpackage.com",
   emailHref: "mailto:info@marrakechpackage.com",

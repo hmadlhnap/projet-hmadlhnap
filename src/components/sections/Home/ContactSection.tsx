@@ -21,7 +21,7 @@ const CONTACTS = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "0642618936",
+    value: "+212 642 618 936",
     href: "https://wa.me/212642618936",
     iconBg: "bg-whatsapp-soft",
     iconColor: "text-whatsapp",

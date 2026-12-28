@@ -60,7 +60,7 @@ const PRIVATE_TOUR_PRICES: Record<string, PrivateTourPrice> = {
   "morocco-atlas-mountains-desert-merzouga-6-day-itinerary": {
     name: "6 Day Atlas and Merzouga Tour",
     includes:
-      "It covers 5 nights, with hotels and a night in a desert camp, the private car with an English-speaking driver, the pickup in Marrakech and the drop-off in Fes, the camel ride, breakfasts and dinners.",
+      "It covers 5 nights, with hotels and a night in a luxury desert camp, the private car with an English-speaking driver, the pickup in Marrakech and the drop-off in Fes, the camel ride, daily breakfast and 3 dinners (Dades, Merzouga and the desert camp).",
     alsoChanges: "The season and the type of hotels also change the price.",
   },
 };

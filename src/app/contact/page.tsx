@@ -35,14 +35,14 @@ const SITE = {
    {
      icon: <FaWhatsapp className="h-5 w-5" aria-hidden="true" />,
      label: "WhatsApp",
-     value: "+212 6 42 61 89 36",
+     value: "+212 642 618 936",
      note: "Chat with us for a quick reply!",
      href: `https://wa.me/${WHATSAPP_NUMBER}`,
    },
    {
      icon: <Phone className="h-5 w-5" aria-hidden="true" />,
      label: "Phone",
-     value: "+212 6 42 61 89 36",
+     value: "+212 642 618 936",
      href: "tel:+212642618936",
    },
    {
@@ -78,7 +78,7 @@ const SITE = {
    {
      icon: <Map className="h-6 w-6" aria-hidden="true" />,
      title: "Tailor-Made Tours",
-     description: "Every itinerary is customized for your travel style.",
+     description: "Every private itinerary is made for your travel style.",
    },
    {
      icon: <ShieldCheck className="h-6 w-6" aria-hidden="true" />,
@@ -97,7 +97,7 @@ const SITE = {
    {
      question: "Can I customize my itinerary?",
      answer:
-       "Absolutely. Every tour is fully customizable. Tell us your interests, pace, and budget, and our local team will design an itinerary just for you.",
+       "Yes, on every private tour. Tell us your interests, pace, and budget, and our local team will design an itinerary just for you. Shared tours follow a fixed route with fixed stops.",
    },
    {
      question: "How long does it take to receive a reply?",
