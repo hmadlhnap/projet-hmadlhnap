@@ -15,7 +15,7 @@ import {
 
 import TourCard from "@/components/sections/tour/TourCard";
 import { getSharedTours } from "@/lib/tours";
-import { SHARED_TOUR } from "@/lib/sharedTours";
+import { SHARED_TOUR } from "@/lib/tourFacts";
 import FaqList from "@/components/ui/FaqList";
 import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 

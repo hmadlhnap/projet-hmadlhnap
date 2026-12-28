@@ -8,7 +8,7 @@ import ItineraryDayTrip from '@/components/sections/day-trips/ItineraryDayTrip';
 import IncludedExcludedDayTrip from '@/components/sections/day-trips/IncludedExcludedDayTrip';
 import PrivateTourPrice from '@/components/sections/tour/PrivateTourPrice';
 import { getPrivateTourPrice, PRICE_GROUP_SIZE } from '@/data/privateTourPrices';
-import SharedTourFacts from '@/components/sections/tour/SharedTourFacts';
+import TourFacts from '@/components/sections/tour/TourFacts';
 import DayTripWhatsAppForm from '@/components/sections/day-trips/DayTripWhatsAppForm';
 import OverviewTour from '@/components/sections/tour/OverviewTour';
 import Mapgps from '@/components/sections/tour/Map';
@@ -163,9 +163,11 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
               overviewContent={acf.overview_content}
             />
 
-            {isSharedTour && (
-              <SharedTourFacts departureCity={acf.departure?.name || "Marrakech"} />
-            )}
+            <TourFacts
+              slug={tourdetails.slug}
+              departureCity={acf.departure?.name || "Marrakech"}
+              isShared={isSharedTour}
+            />
 
             <ItineraryDayTrip
               itineraryTitle={acf.itinerary_title}

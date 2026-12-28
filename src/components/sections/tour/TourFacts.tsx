@@ -2,22 +2,35 @@ import Link from "next/link";
 import {
   Baby,
   CalendarDays,
+  CarFront,
   Clock,
   RotateCcw,
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
 
-import { SHARED_TOUR } from "@/lib/sharedTours";
+import { getPrivatePickup, PRIVATE_TOUR, SHARED_TOUR } from "@/lib/tourFacts";
 
 type Fact = { icon: LucideIcon; label: string; value: React.ReactNode };
 
-export default function SharedTourFacts({
-  departureCity,
-}: {
+type TourFactsProps = {
+  slug: string;
   departureCity: string;
-}): React.JSX.Element {
-  const facts: Fact[] = [
+  isShared: boolean;
+};
+
+const POLICY_LINK = (
+  <Link
+    prefetch={false}
+    href="/cancellation-policy"
+    className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
+  >
+    See the policy
+  </Link>
+);
+
+function getSharedFacts(departureCity: string): Fact[] {
+  return [
     {
       icon: UsersRound,
       label: "Group size",
@@ -40,26 +53,62 @@ export default function SharedTourFacts({
       value: (
         <>
           Full deposit back up to {SHARED_TOUR.cancelDays} days before the tour.{" "}
-          <Link
-            prefetch={false}
-            href="/cancellation-policy"
-            className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
-          >
-            See the policy
-          </Link>
+          {POLICY_LINK}
         </>
       ),
     },
   ];
+}
+
+function getPrivateFacts(slug: string): Fact[] {
+  return [
+    {
+      icon: UsersRound,
+      label: "Group",
+      value: "Private, only you and your group",
+    },
+    {
+      icon: CarFront,
+      label: "Vehicle",
+      value: `Private car for up to ${PRIVATE_TOUR.maxPeopleCar} people, minibus for ${PRIVATE_TOUR.maxPeopleCar + 1} to ${PRIVATE_TOUR.maxPeopleMinibus}`,
+    },
+    { icon: Clock, label: "Pick-up", value: getPrivatePickup(slug) },
+    {
+      icon: Baby,
+      label: "Children",
+      value: "All ages. Tell us their ages, so we prepare the right seats.",
+    },
+    {
+      icon: RotateCcw,
+      label: "Cancellation",
+      value: (
+        <>
+          Full deposit back up to {PRIVATE_TOUR.cancelDays} days before the
+          tour, or {PRIVATE_TOUR.cancelDaysBusy} days on busy dates.{" "}
+          {POLICY_LINK}
+        </>
+      ),
+    },
+  ];
+}
+
+export default function TourFacts({
+  slug,
+  departureCity,
+  isShared,
+}: TourFactsProps): React.JSX.Element {
+  const facts = isShared
+    ? getSharedFacts(departureCity)
+    : getPrivateFacts(slug);
 
   return (
-    <section aria-labelledby="shared-tour-facts" className="bg-background">
+    <section aria-labelledby="tour-facts" className="bg-background">
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
         <h2
-          id="shared-tour-facts"
+          id="tour-facts"
           className="text-2xl font-bold text-primary sm:text-3xl"
         >
-          Shared Tour Facts
+          {isShared ? "Shared Tour Facts" : "Private Tour Facts"}
         </h2>
 
         <dl className="mt-5 grid gap-x-6 rounded-xl border border-border bg-card px-5 sm:grid-cols-2">
