@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import FaqItem from "@/components/ui/FaqItem";
-import { decodeEntities } from "@/lib/entities";
+import { stripTags } from "@/lib/entities";
 
 type FaqDayTripProps = {
   faq: string;
@@ -14,12 +14,6 @@ type FaqData = {
   answer: string;
 };
 
-function cleanText(value: string): string {
-  return decodeEntities(value.replace(/<[^>]+>/g, " "))
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function parseFaq(faq: string): FaqData[] {
   const items: FaqData[] = [];
 
@@ -27,8 +21,8 @@ function parseFaq(faq: string): FaqData[] {
 
   for (const match of faq.matchAll(pattern)) {
     items.push({
-      question: cleanText(match[1]),
-      answer: cleanText(match[2]),
+      question: stripTags(match[1]),
+      answer: stripTags(match[2]),
     });
   }
 

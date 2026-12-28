@@ -1,5 +1,5 @@
 import "server-only";
-import { decodeEntities } from "@/lib/entities";
+import { stripTags } from "@/lib/entities";
 import { fetchWordPress } from "@/lib/wordpress-fetch";
 
 export interface WordPressRendered {
@@ -196,14 +196,11 @@ export function htmlToText(value: string | null | undefined): string {
     return "";
   }
 
-  return decodeEntities(
+  return stripTags(
     value
       .replace(/<script[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style[\s\S]*?<\/style>/gi, " ")
-      .replace(/<[^>]+>/g, " "),
-  )
-    .replace(/\s+/g, " ")
-    .trim();
+      .replace(/<style[\s\S]*?<\/style>/gi, " "),
+  );
 }
 
 export function linesToArray(value: string | null | undefined): string[] {

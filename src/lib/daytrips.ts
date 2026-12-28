@@ -1,5 +1,5 @@
 import "server-only";
-import { decodeEntities } from "@/lib/entities";
+import { decodeEntities, stripTags } from "@/lib/entities";
 import { fetchWordPress } from "@/lib/wordpress-fetch";
 
 export interface WordPressRendered {
@@ -132,14 +132,11 @@ function createDayTripUrl(parameters: Record<string, string>): URL | null {
 ========================================================= */
 
 export function htmlToText(html: string): string {
-  return decodeEntities(
+  return stripTags(
     html
       .replace(/<script[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style[\s\S]*?<\/style>/gi, " ")
-      .replace(/<[^>]+>/g, " "),
-  )
-    .replace(/\s+/g, " ")
-    .trim();
+      .replace(/<style[\s\S]*?<\/style>/gi, " "),
+  );
 }
 
 export function linesToArray(value: string): string[] {

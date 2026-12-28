@@ -35,3 +35,11 @@ export function decodeEntities(value: string): string {
     },
   );
 }
+
+/** Turns WordPress HTML into plain text, without spaces before punctuation. */
+export function stripTags(html: string): string {
+  return decodeEntities(html.replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .replace(/ ([,.;!?])(?=\s|$)/g, "$1")
+    .trim();
+}
