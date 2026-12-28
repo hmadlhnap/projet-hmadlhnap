@@ -89,7 +89,7 @@ export default async function ToursPage() {
             </p>
 
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-heading sm:text-5xl">
-              Private
+              Private{" "}
               <span className="block text-primary">Morocco Tours</span>
             </h1>
 
