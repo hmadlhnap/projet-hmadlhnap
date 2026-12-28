@@ -50,7 +50,7 @@ const options: TourOption[] = [
       "Dinners + Breakfasts included",
       "Sandboarding experience",
       "Camel ride",
-      "Fixed departure dates",
+      "Departures every day",
       "Meet travelers from around the world",
     ],
     ctaLabel: "View Shared Tours",

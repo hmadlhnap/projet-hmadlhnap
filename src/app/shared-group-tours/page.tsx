@@ -15,6 +15,7 @@ import {
 
 import TourCard from "@/components/sections/tour/TourCard";
 import { getSharedTours } from "@/lib/tours";
+import { SHARED_TOUR } from "@/lib/sharedTours";
 import FaqList from "@/components/ui/FaqList";
 import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
@@ -22,7 +23,7 @@ import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 const benefits = [
   {
     title: "Small Groups",
-    description: "Travel comfortably with a limited number of travelers.",
+    description: `No more than ${SHARED_TOUR.maxPeople} people in a group.`,
     icon: UsersRound,
   },
   {
@@ -54,7 +55,7 @@ const steps = [
   {
     number: "02",
     title: "Select Your Date",
-    description: "Choose the departure date that works for you.",
+    description: "Shared tours leave every day, so choose the date that works for you.",
     icon: CalendarDays,
   },
   {
@@ -138,12 +139,20 @@ const FAQS = [
   {
     question: "Where do the shared tours start?",
     answer:
-      "Most shared tours start in Marrakech. One 3-day desert tour starts in Fes and ends in Marrakech. You receive the meeting point and pickup time when your booking is confirmed.",
+      "Most shared tours start in Marrakech. One 3-day desert tour starts in Fes and ends in Marrakech. Pick-up is at 7:30 in the morning. You receive the exact meeting point when your booking is confirmed.",
+  },
+  {
+    question: "Which days do the shared tours leave?",
+    answer: "Every day. Tell us your date and we confirm your place.",
   },
   {
     question: "How many people are in the group?",
     answer:
-      "The group size depends on the bookings for your date and the vehicle used. Ask us before you book if you want to know the expected number.",
+      `The maximum is ${SHARED_TOUR.maxPeople} people. Some days the group is smaller, depending on the bookings for your date.`,
+  },
+  {
+    question: "Can children join a shared tour?",
+    answer: `Yes, from ${SHARED_TOUR.minAge} years old. For younger children, choose a private tour.`,
   },
   {
     question: "What is included in a shared desert tour?",
@@ -211,7 +220,7 @@ export const metadata: Metadata = {
     title: "Shared Group Tours in Morocco | Tours from Marrakech",
 
     description:
-      "Travel across Morocco on shared group tours from Marrakech and Fes with scheduled departures, comfortable transport and carefully planned itineraries.",
+      "Travel across Morocco on shared group tours from Marrakech and Fes with daily departures, comfortable transport and carefully planned itineraries.",
 
     images: [
       {
@@ -227,7 +236,7 @@ export const metadata: Metadata = {
     title: "Shared Group Tours in Morocco | Tours from Marrakech",
 
     description:
-      "Explore shared group tours from Marrakech with desert journeys, cultural routes and scheduled departures across Morocco.",
+      "Explore shared group tours from Marrakech with desert journeys, cultural routes and daily departures across Morocco.",
 
     images: ["/images/shared.jpeg"],
   },
@@ -294,7 +303,7 @@ export default async function SharedGroupPage() {
             </h2>
 
             <p className="mt-4 text-base leading-7 text-text-secondary">
-              Join scheduled departures from Marrakech or Fes and travel with
+              Join a daily departure from Marrakech or Fes and travel with
               other guests following the same route and itinerary.
             </p>
           </div>

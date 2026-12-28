@@ -1,11 +1,12 @@
 import React from 'react'
-import { getDetailsTour, getRelatedToursByIds, getTourImage, getTourSlugs, htmlToText,} from "@/lib/tours";
+import { getDetailsTour, getRelatedToursByIds, getSharedTours, getTourImage, getTourSlugs, htmlToText,} from "@/lib/tours";
 import HeroTour from '@/components/sections/tour/HeroTour';
 import HighlightsDayTrip from '@/components/sections/day-trips/HighlightsDayTrip';
 import FaqDayTrip from '@/components/sections/day-trips/FaqDayTrip';
 import ContactSection from '@/components/sections/Home/ContactSection';
 import ItineraryDayTrip from '@/components/sections/day-trips/ItineraryDayTrip';
 import IncludedExcludedDayTrip from '@/components/sections/day-trips/IncludedExcludedDayTrip';
+import SharedTourFacts from '@/components/sections/tour/SharedTourFacts';
 import DayTripWhatsAppForm from '@/components/sections/day-trips/DayTripWhatsAppForm';
 import OverviewTour from '@/components/sections/tour/OverviewTour';
 import Mapgps from '@/components/sections/tour/Map';
@@ -119,6 +120,9 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
        tourdetails?.id,
      );
     const {acf} = tourdetails;
+    const isSharedTour = (await getSharedTours()).some(
+      (tour) => tour.id === tourdetails.id,
+    );
 
     const jsonLd = createTourJsonLd(tourdetails);
 
@@ -153,6 +157,10 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
               overviewTitle={acf.overview_title}
               overviewContent={acf.overview_content}
             />
+
+            {isSharedTour && (
+              <SharedTourFacts departureCity={acf.departure?.name || "Marrakech"} />
+            )}
 
             <ItineraryDayTrip
               itineraryTitle={acf.itinerary_title}
