@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -80,12 +81,12 @@ const steps = [
 
 
 const PAGE_DESCRIPTION =
-  "Shared group tours in Morocco from Marrakech and Fes: 2 to 4-day Sahara desert trips with shared transport, a driver, a desert camp, breakfasts and dinners.";
+  "Shared group tours in Morocco, every day at 7:30 from Marrakech or Fes: 2 to 4 days in the Sahara, 12 people maximum, camel ride, desert camp and dinners.";
 
 const INCLUDED = [
   "Shared pickup from a meeting point in Marrakech or Fes",
   "Shared air-conditioned transport with a professional driver",
-  "Camel trek in the Merzouga dunes",
+  "Camel ride and sandboarding in the Merzouga dunes",
   "One night in a desert camp near Erg Chebbi",
   "Dinner and breakfast on the nights of the tour",
   "Hotel nights on the 3 and 4-day tours",
@@ -96,37 +97,76 @@ const ROUTES = [
     route: "Marrakech to Merzouga and back",
     length: "2 days",
     href: "/tours/2-day-desert-tour-from-marrakech-shared",
-    bestFor: "Little time, one night in the desert",
+    nights: "Desert camp",
+    driving: "9–10 h, 9–10 h",
+    bestFor: "Little time, and you don't mind long days in the car",
   },
   {
     route: "Marrakech to Merzouga and back",
     length: "3 days",
     href: "/tours/3-day-sahara-desert-tour-from-marrakech-shared-group",
+    nights: "Dades Valley, desert camp",
+    driving: "6–7 h, 4–5 h, 9–10 h",
     bestFor: "A first Sahara trip with Ait Ben Haddou and Todra Gorge",
   },
   {
     route: "Marrakech to Merzouga and back",
     length: "4 days",
     href: "/tours/4-day-desert-tour-from-marrakech-shared",
-    bestFor: "The same route at an easier pace",
+    nights: "Dades Valley, desert camp, Ouarzazate",
+    driving: "6–7 h, 4–5 h, 5–6 h, 4 h",
+    bestFor: "The same trip with an easier way back",
   },
   {
     route: "Marrakech to Fes",
     length: "3 days",
     href: "/tours/3-days-desert-tour-from-marrakech-to-fes-shared",
+    nights: "Dades Valley, desert camp",
+    driving: "6–7 h, 4–5 h, 7–8 h",
     bestFor: "Continuing your trip in Fes",
   },
   {
     route: "Marrakech to Fes",
     length: "4 days",
     href: "/tours/marrakech-to-fes-desert-tour-4-days-shared",
-    bestFor: "Ending in Fes with more time in Merzouga",
+    nights: "Dades Valley, Merzouga hotel, desert camp",
+    driving: "6–7 h, 4–5 h, short drives, 7–8 h",
+    bestFor: "Finishing in Fes with two nights in Merzouga",
   },
   {
     route: "Fes to Marrakech",
     length: "3 days",
     href: "/tours/3-day-sahara-desert-tour-morocco-shared-tour",
+    nights: "Desert camp, Dades Valley",
+    driving: "7–8 h, 4–5 h, 6–7 h",
     bestFor: "Starting in Fes and finishing in Marrakech",
+  },
+];
+
+const EXTRAS = [
+  "Lunches on the road",
+  "Drinks",
+  "Entrance tickets, if you want to go inside a monument",
+  "Tips and personal things",
+  "A luxury camp or an ATV, if you want one",
+];
+
+const GROUP_DAY = [
+  {
+    title: "7:30: pick-up",
+    text: "You meet the group at the place we send you when we confirm your booking. After the last pick-up, the minibus leaves the city.",
+  },
+  {
+    title: "On the road",
+    text: "The driver stops for photos, coffee, toilets and lunch. The times are the same for everybody, so please be back at the minibus on time.",
+  },
+  {
+    title: "Late afternoon in Merzouga",
+    text: "Your suitcase stays in the minibus. You take a small bag and ride a camel over the dunes to see the sunset.",
+  },
+  {
+    title: "Evening at the camp",
+    text: "The group has dinner together, and then there is music by the fire. In the morning you can climb a dune for the sunrise.",
   },
 ];
 
@@ -170,6 +210,25 @@ const FAQS = [
       "Yes. The 3-day and 4-day shared tours from Marrakech to Fes cross the desert and drop you in Fes, so you do not need to drive back to Marrakech.",
   },
   {
+    question: "Can I bring my suitcase?",
+    answer:
+      "Yes. It stays in the minibus while you sleep in the desert. For the camp you need only a small bag with warm clothes and what you use at night.",
+  },
+  {
+    question: "Can I have a luxury camp on a group tour?",
+    answer:
+      "Yes, when there is space. It costs extra, so please ask us before you book.",
+  },
+  {
+    question: "Do I have to ride a camel?",
+    answer:
+      "No. A 4×4 car can take you to the camp. Tell us before the tour, so we can prepare it.",
+  },
+  {
+    question: "Can I cancel a shared tour?",
+    answer: `Yes. You get your deposit back if you cancel ${SHARED_TOUR.cancelDays} days before the tour or earlier.`,
+  },
+  {
     question: "Should I choose a shared or a private tour?",
     answer:
       "Choose a shared tour if you want a lower price and like to meet other travelers. Choose a private tour if you want your own vehicle, your own pace and the freedom to change the stops.",
@@ -177,7 +236,7 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: "Shared Group Tours in Morocco | Tours from Marrakech",
+  title: "Shared Group Tours in Morocco | Marrakech Group Tours",
   description: PAGE_DESCRIPTION,
 
   keywords: [
@@ -217,7 +276,7 @@ export const metadata: Metadata = {
     url: "/shared-group-tours",
     siteName: "Marrakech Package",
 
-    title: "Shared Group Tours in Morocco | Tours from Marrakech",
+    title: "Shared Group Tours in Morocco | Marrakech Group Tours",
 
     description:
       "Travel across Morocco on shared group tours from Marrakech and Fes with daily departures, comfortable transport and carefully planned itineraries.",
@@ -233,7 +292,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Shared Group Tours in Morocco | Tours from Marrakech",
+    title: "Shared Group Tours in Morocco | Marrakech Group Tours",
 
     description:
       "Explore shared group tours from Marrakech with desert journeys, cultural routes and daily departures across Morocco.",
@@ -270,9 +329,11 @@ export default async function SharedGroupPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg">
-              Join other travelers on a 2, 3 or 4-day Sahara desert tour from
-              Marrakech or Fes. You share the transport and the driver, pay per
-              person, and sleep in a desert camp in Merzouga.
+              Our shared group tours go to the Sahara in 2, 3 or 4 days. They
+              leave every day at 7:30 from Marrakech or Fes, with{" "}
+              {SHARED_TOUR.maxPeople} people maximum. You pay only for your own
+              place and sleep in a desert camp in Merzouga. Guests can join from{" "}
+              {SHARED_TOUR.minAge} years old.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -347,37 +408,101 @@ export default async function SharedGroupPage() {
             many days you have and where you want to finish.
           </p>
 
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {ROUTES.map((item) => (
-              <li
-                key={item.href}
-                className="rounded-xl border border-border bg-card p-5"
-              >
-                <Link
-                  href={item.href}
-                  prefetch={false}
-                  className="font-semibold text-primary hover:text-primary-hover"
-                >
-                  {item.length}: {item.route}
-                </Link>
-                <p className="mt-1 text-sm leading-6 text-text-secondary">
-                  {item.bestFor}
+          <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card">
+            <table className="block w-full text-left text-sm leading-6 md:table">
+              <thead className="hidden bg-muted text-heading md:table-header-group">
+                <tr>
+                  <th className="px-5 py-4 font-semibold">Tour</th>
+                  <th className="px-5 py-4 font-semibold">You sleep in</th>
+                  <th className="px-5 py-4 font-semibold">
+                    Driving each day, without stops
+                  </th>
+                  <th className="px-5 py-4 font-semibold">Good for</th>
+                </tr>
+              </thead>
+              <tbody className="block md:table-row-group">
+                {ROUTES.map((item) => (
+                  <tr
+                    key={item.href}
+                    className="block border-t border-border p-5 first:border-t-0 md:table-row md:p-0 md:first:border-t"
+                  >
+                    <td className="block md:table-cell md:w-[27%] md:px-5 md:py-4 md:align-top">
+                      <Link
+                        href={item.href}
+                        prefetch={false}
+                        className="text-base font-semibold text-primary hover:text-primary-hover md:text-sm"
+                      >
+                        {item.length}: {item.route}
+                      </Link>
+                    </td>
+                    <td className="mt-2 block text-text-secondary md:mt-0 md:table-cell md:px-5 md:py-4 md:align-top">
+                      <span className="font-semibold text-heading md:hidden">
+                        You sleep in:{" "}
+                      </span>
+                      {item.nights}
+                    </td>
+                    <td className="block text-text-secondary md:table-cell md:px-5 md:py-4 md:align-top">
+                      <span className="font-semibold text-heading md:hidden">
+                        Driving each day:{" "}
+                      </span>
+                      {item.driving.split(", ").map((hours, day) => (
+                        <Fragment key={day}>
+                          {day > 0 && ", "}
+                          <span className="whitespace-nowrap">{hours}</span>
+                        </Fragment>
+                      ))}
+                    </td>
+                    <td className="block text-text-secondary md:table-cell md:px-5 md:py-4 md:align-top">
+                      <span className="font-semibold text-heading md:hidden">
+                        Good for:{" "}
+                      </span>
+                      {item.bestFor}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="mt-14 text-center text-3xl font-bold text-heading sm:text-4xl">
+            What a Group Tour Is Like
+          </h2>
+
+          <ol className="mx-auto mt-8 max-w-3xl space-y-7 border-l-2 border-border pl-6">
+            {GROUP_DAY.map((item) => (
+              <li key={item.title}>
+                <h3 className="text-xl font-bold text-heading">{item.title}</h3>
+                <p className="mt-1 text-base leading-7 text-text-secondary">
+                  {item.text}
                 </p>
               </li>
             ))}
-          </ul>
+          </ol>
 
-          <h2 className="mt-12 text-center text-3xl font-bold text-heading sm:text-4xl">
-            What Is Included
-          </h2>
+          <div className="mt-14 grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-bold text-heading">
+                What Is Included
+              </h2>
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-7 text-text-secondary marker:text-primary">
+                {INCLUDED.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold text-heading">
+                What You Pay Extra
+              </h2>
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-7 text-text-secondary marker:text-primary">
+                {EXTRAS.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-          <ul className="mx-auto mt-6 max-w-3xl list-disc space-y-2 pl-6 text-base leading-7 text-text-secondary">
-            {INCLUDED.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-
-          <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-text-secondary">
+          <p className="mx-auto mt-10 max-w-3xl text-base leading-7 text-text-secondary">
             Each tour page shows the full day-by-day plan and exactly what is
             included. If you prefer your own vehicle and your own pace, see our{" "}
             <Link
