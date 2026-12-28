@@ -3,6 +3,7 @@ import "server-only";
 import type { WordPressTour } from "@/lib/tours";
 
 import { getTourImage, htmlToText, parseFaq } from "@/lib/tours";
+import { getPrivateTourPrice, PRICE_GROUP_SIZE } from "@/data/privateTourPrices";
 import { ORGANIZATION_NODE } from "@/components/seo/organization";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://marrakechpackage.com";
@@ -127,6 +128,11 @@ export function createTourJsonLd(tour: WordPressTour) {
               price,
               priceCurrency: "EUR",
               unitText: "per person",
+              ...(getPrivateTourPrice(tour.slug)
+                ? {
+                    description: `Price per person for a private group of ${PRICE_GROUP_SIZE} people`,
+                  }
+                : {}),
             },
             seller: {
               "@id": ORGANIZATION_ID,

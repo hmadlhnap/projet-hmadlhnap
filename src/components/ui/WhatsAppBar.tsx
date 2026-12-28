@@ -5,12 +5,14 @@ import { createWhatsAppUrl } from "@/lib/contact";
 type WhatsAppBarProps = {
   tripTitle: string;
   price?: number | string | null;
+  priceGroupSize?: number;
 };
 
 /** Stays at the bottom of the screen on phones and tablets. */
 export default function WhatsAppBar({
   tripTitle,
   price,
+  priceGroupSize,
 }: WhatsAppBarProps): React.JSX.Element {
   const hasPrice = price !== null && price !== undefined && price !== "";
 
@@ -21,7 +23,9 @@ export default function WhatsAppBar({
     >
       {hasPrice && (
         <p className="shrink-0 leading-tight">
-          <span className="block text-xs text-text-muted">Per person</span>
+          <span className="block text-xs text-text-muted">
+            {priceGroupSize ? `Per person, for ${priceGroupSize}` : "Per person"}
+          </span>
           <span className="text-xl font-bold text-primary">€{price}</span>
         </p>
       )}

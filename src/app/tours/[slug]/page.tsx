@@ -6,6 +6,8 @@ import FaqDayTrip from '@/components/sections/day-trips/FaqDayTrip';
 import ContactSection from '@/components/sections/Home/ContactSection';
 import ItineraryDayTrip from '@/components/sections/day-trips/ItineraryDayTrip';
 import IncludedExcludedDayTrip from '@/components/sections/day-trips/IncludedExcludedDayTrip';
+import PrivateTourPrice from '@/components/sections/tour/PrivateTourPrice';
+import { getPrivateTourPrice, PRICE_GROUP_SIZE } from '@/data/privateTourPrices';
 import SharedTourFacts from '@/components/sections/tour/SharedTourFacts';
 import DayTripWhatsAppForm from '@/components/sections/day-trips/DayTripWhatsAppForm';
 import OverviewTour from '@/components/sections/tour/OverviewTour';
@@ -120,6 +122,9 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
        tourdetails?.id,
      );
     const {acf} = tourdetails;
+    const priceGroupSize = getPrivateTourPrice(tourdetails.slug)
+      ? PRICE_GROUP_SIZE
+      : undefined;
     const isSharedTour = (await getSharedTours()).some(
       (tour) => tour.id === tourdetails.id,
     );
@@ -171,6 +176,8 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
               included={acf.included}
               excluded={acf.excluded}
             />
+
+            <PrivateTourPrice slug={tourdetails.slug} price={acf.price} />
           </div>
 
           <aside className="h-fit px-4 sm:px-0 lg:sticky lg:top-24">
@@ -178,7 +185,11 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
             <DayTripWhatsAppForm
               dayTripTitle={tourdetails.title.rendered}
               price={acf.price}
-              priceLabel={acf.price_label}
+              priceLabel={
+                priceGroupSize
+                  ? `Per person, for ${priceGroupSize} people`
+                  : acf.price_label
+              }
             />
           </aside>
         </div>
@@ -202,6 +213,7 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
       <WhatsAppBar
         tripTitle={htmlToText(tourdetails.title.rendered)}
         price={acf.price}
+        priceGroupSize={priceGroupSize}
       />
     </>
   );

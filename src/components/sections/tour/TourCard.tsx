@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ArrowRight, BedDouble, CalendarDays, Mountain } from "lucide-react";
 
+import { getPrivateTourPrice, PRICE_GROUP_SIZE } from "@/data/privateTourPrices";
 import type { TourCard as TourCardType } from "@/lib/tours";
 
 interface TourCardProps {
@@ -92,7 +93,9 @@ export default function TourCard({ tour }: TourCardProps) {
             {tour.price !== null ? (
               <>
                 <span className="text-xs font-semibold text-text-muted">
-                  From
+                  {getPrivateTourPrice(tour.slug)
+                    ? `For ${PRICE_GROUP_SIZE} people`
+                    : "From"}
                 </span>
 
                 <div className="mt-0.5 flex items-end gap-1">
