@@ -7,6 +7,9 @@ import { getTourSitemapEntries } from "@/lib/tours";
 
 const SITE_URL = "https://marrakechpackage.com";
 
+/* Change this date when the text of a main page or an activity changes. */
+const PAGES_UPDATED = new Date("2026-12-29");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const activitySlugs = getActivitySlugs();
 
@@ -28,21 +31,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/marrakech-tours`,
+      lastModified: PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${SITE_URL}/destinations`,
+      lastModified: PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${SITE_URL}/shared-group-tours`,
+      lastModified: PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${SITE_URL}/day-trips`,
+      lastModified: PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -112,6 +119,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const activityPages: MetadataRoute.Sitemap = activitySlugs.map((slug) => ({
     url: `${SITE_URL}/activities/${slug}`,
+    lastModified: PAGES_UPDATED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

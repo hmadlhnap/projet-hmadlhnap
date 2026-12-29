@@ -33,6 +33,11 @@ const TOUR_ROWS: CompareRow[] = [
     cells: ["Marrakech", "6 to 7 h", "Families and guests who want an easier way back"],
   },
   {
+    label: "5 days: Merzouga dunes",
+    href: "/tours/5-day-desert-tour-from-marrakech",
+    cells: ["Marrakech", "6 to 7 h", "Two nights in Merzouga and an easy way back"],
+  },
+  {
     label: "3 days: desert and Fes",
     href: "/tours/3-days-desert-tour-from-marrakech-to-fes",
     cells: ["Fes", "7 to 8 h", "Going to Fes and seeing the desert on the way"],
@@ -41,6 +46,11 @@ const TOUR_ROWS: CompareRow[] = [
     label: "4 days: desert and Fes",
     href: "/tours/marrakech-to-fes-desert-tour-4-days",
     cells: ["Fes", "7 to 8 h", "Two nights in Merzouga before Fes"],
+  },
+  {
+    label: "5 days: desert and Fes",
+    href: "/tours/5-days-tour-from-marrakech-to-fes",
+    cells: ["Fes", "7 to 8 h", "Short first days, then two nights in Merzouga"],
   },
   {
     label: "6 days: Atlas, desert and Fes",
@@ -92,7 +102,7 @@ const FAQS = [
   {
     question: "Can we finish the tour in Fes?",
     answer:
-      "Yes. We have tours of 3, 4 and 6 days that start in Marrakech and end in Fes, so you don't drive back.",
+      "Yes. We have tours of 3, 4, 5 and 6 days that start in Marrakech and end in Fes, so you don't drive back.",
   },
   {
     question: "Can we change a tour?",

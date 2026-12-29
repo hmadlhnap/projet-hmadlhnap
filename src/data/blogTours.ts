@@ -82,6 +82,21 @@ const LINKS = {
     label: "4 day desert tour from Marrakech",
     text: "with an easier way back",
   },
+  desert5: {
+    href: "/tours/5-day-desert-tour-from-marrakech",
+    label: "5 day desert tour from Marrakech",
+    text: "with two nights in Merzouga",
+  },
+  fes5: {
+    href: "/tours/5-days-tour-from-marrakech-to-fes",
+    label: "5 days tour from Marrakech to Fes",
+    text: "short first days and a free day in the desert",
+  },
+  fes3Back: {
+    href: "/tours/3-days-desert-tour-from-fes-to-marrakech-via-merzouga",
+    label: "Fes to Marrakech desert tour",
+    text: "3 days, private",
+  },
   fes3: {
     href: "/tours/3-days-desert-tour-from-marrakech-to-fes",
     label: "3 days from Marrakech to Fes",
@@ -119,8 +134,8 @@ const LINKS = {
   },
   marrakech10: {
     href: "/tours/10-days-in-morocco-tour-from-marrakech",
-    label: "10 day Morocco tour from Marrakech",
-    text: "the desert, Fes and Chefchaouen",
+    label: "Morocco itinerary of 10 days",
+    text: "a private tour from Marrakech",
   },
   tangier12: {
     href: "/tours/12-day-morocco-itinerary-tangier-to-casablanca",
@@ -134,8 +149,8 @@ const LINKS = {
   },
   family: {
     href: "/tours/morocco-family-holiday",
-    label: "Morocco family holiday",
-    text: "10 days made for families",
+    label: "Morocco family tour",
+    text: "10 days with children",
   },
   eclipse: {
     href: "/tours/morocco-solar-eclipse-tour-2027",
@@ -158,11 +173,11 @@ const TOURS_BY_SLUG: Record<string, LinkKey[]> = {
   "best-places-to-visit-in-morocco": ["marrakech10", "guided14", "privateTours"],
   "beyond-ait-benhaddou-the-hidden-kasbahs-of-the-ounila-valley": ["aitBenHaddou", "kasbahs8", "desert3"],
   "marrakech-airport-to-city-center-taxi-bus-transfers": ["guide", "dayTrips", "marrakechTours"],
-  "marrakech-to-fes-desert-tour": ["fes3", "fes4", "shared"],
-  "marrakech-to-merzouga-desert-tour-complete-travel-guide": ["desert3", "desert2", "desert4"],
+  "marrakech-to-fes-desert-tour": ["fes4", "fes5", "fes3Back"],
+  "marrakech-to-merzouga-desert-tour-complete-travel-guide": ["desert3", "desert5", "desert2"],
   "marrakech-tour-package-how-to-choose-the-right-morocco-trip": ["marrakechTours", "shared", "dayTrips"],
   "marrakech-with-kids": ["ourika", "family", "guide"],
-  "merzouga-desert-camp-luxury-or-standard": ["desert3", "desert4", "shared"],
+  "merzouga-desert-camp-luxury-or-standard": ["desert3", "desert5", "shared"],
   "moroccan-pottery": ["guide", "marrakech10"],
   "morocco-culinary-tour": ["guide", "adventure7", "essaouira"],
   "morocco-desert-tour-prices": ["desert3", "shared", "marrakechTours"],
@@ -170,7 +185,7 @@ const TOURS_BY_SLUG: Record<string, LinkKey[]> = {
   "morocco-group-tours": ["shared", "desert3Shared"],
   "morocco-itinerary-7-days": ["adventure7", "casablanca7", "itinerary6"],
   "morocco-jewish": ["guide", "privateTours", "essaouira"],
-  "morocco-photography-guide-best-places-tips-and-tours": ["desert4", "marrakech10", "balloon"],
+  "morocco-photography-guide-best-places-tips-and-tours": ["desert5", "marrakech10", "balloon"],
   "morocco-visa-requirements": ["privateTours", "marrakechTours", "shared"],
   "new-year-in-morocco-7-best-places-to-celebrate-in-2027": ["desert3", "marrakechTours", "dayTrips"],
   "private-morocco-desert-tours": ["desert3", "shared"],
