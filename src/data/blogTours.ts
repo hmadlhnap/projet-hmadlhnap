@@ -14,7 +14,7 @@ const LINKS = {
   },
   agafay: {
     href: "/activities/agafay-desert-experience",
-    label: "Agafay desert experience",
+    label: "Agafay desert tour from Marrakech",
     text: "a camel ride close to the city",
   },
   dayTrips: {

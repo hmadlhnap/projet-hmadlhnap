@@ -649,26 +649,27 @@ export const activities: Activity[] = [
 
     slug: "agafay-desert-experience",
 
-    title: "Agafay Desert Experience",
+    title: "Agafay Desert Tour from Marrakech",
 
     badge: "AGAFAY DESERT",
 
     shortDescription:
-      "Travel from Marrakech to the rocky landscapes of the Agafay Desert for Atlas Mountain views, a camel experience, Moroccan hospitality and sunset in the countryside.",
+      "Go to the desert without a long drive. Agafay is about 45 minutes from Marrakech. You ride a camel, drink mint tea, watch the sunset over the hills and have dinner in the desert before we bring you back to your hotel.",
 
     seo: {
-      title: "Agafay Desert Experience | Tour from Marrakech",
+      title: "Agafay Desert Tour from Marrakech | Camel Ride & Dinner",
 
       description:
-        "Travel from Marrakech to the Agafay Desert for rocky landscapes, Atlas Mountain views, camel riding, Moroccan hospitality and a memorable sunset experience.",
+        "Agafay desert tour from Marrakech with hotel pickup, camel ride, mint tea and dinner included. Morning or evening, private or shared. Quads are extra.",
 
       keywords: [
         "agafay desert",
         "agafay desert tour from marrakech",
-        "agafay desert experience",
-        "agafay camel ride",
+        "agafay desert from marrakech",
+        "agafay desert dinner",
         "agafay desert marrakech",
-        "marrakech activities",
+        "agafay camel ride",
+        "agafay quad",
       ],
     },
 
@@ -692,134 +693,231 @@ export const activities: Activity[] = [
 
     highlights: [
       {
-        title: "Agafay Desert Landscapes",
-        icon: "mountain",
+        title: "45 Minutes from Marrakech",
+        icon: "map",
       },
       {
-        title: "Atlas Mountains Views",
-        icon: "mountain",
-      },
-      {
-        title: "Camel Experience",
+        title: "Camel Ride Included",
         icon: "camel",
+      },
+      {
+        title: "Dinner Included",
+        icon: "breakfast",
       },
       {
         title: "Desert Sunset",
         icon: "sunset",
       },
       {
-        title: "Moroccan Hospitality",
+        title: "Atlas Mountain Views",
+        icon: "mountain",
+      },
+      {
+        title: "Moroccan Mint Tea",
         icon: "culture",
       },
       {
-        title: "Photo Opportunities",
-        icon: "camera",
-      },
-      {
-        title: "Hotel Transportation",
+        title: "Hotel Pickup and Return",
         icon: "transport",
       },
       {
-        title: "Small Group Experience",
+        title: "Private or Shared",
         icon: "group",
       },
     ],
 
-    overviewTitle: "About the Agafay Desert Experience",
+    overviewTitle: "About the Agafay Desert",
 
     overview: [
-      "Travel outside Marrakech toward the open landscapes of the Agafay Desert, where rocky hills and wide plains create a very different setting from the busy streets of the city.",
+      "Agafay is a stone desert about 30 to 40 km southwest of Marrakech. You see open hills in brown and gold colors, with the Atlas Mountains behind them. In winter there is often snow on the mountains.",
 
-      "The experience combines transportation from Marrakech with time in the desert environment, panoramic views, a camel ride and the sunset.",
+      "It is a good choice if you have only a few days in Marrakech. You leave the city, feel the quiet of the desert and sleep in your own hotel the same night.",
 
-      "A camel ride is included, so you have time to cross part of the landscape at a slower pace before you relax in the desert.",
-
-      "Later in the day, the changing light across the rocky terrain creates an ideal setting for sunset before returning to Marrakech.",
+      "Agafay has no big sand dunes. If you dream of high orange dunes, you need Merzouga in the Sahara, and at least 2 days. We tell you this before you book, so you choose the right desert.",
     ],
 
-    itineraryTitle: "Agafay Desert Experience Itinerary",
+    itineraryTitle: "Your Evening in Agafay, Step by Step",
 
     itinerary: [
       {
-        title: "Pick-up in Marrakech",
+        title: "Pickup in Marrakech",
         description:
-          "Pickup from your hotel, riad or an agreed accessible meeting point in Marrakech.",
+          "We pick you up in the afternoon at your hotel or riad. If your riad is inside the medina, we meet you at the nearest place a car can reach. The time changes with the season, so that you are there for the sunset.",
       },
       {
-        title: "Transfer to Agafay",
+        title: "Drive to Agafay (about 45 minutes)",
         description:
-          "Travel outside Marrakech toward the open rocky landscapes of the Agafay Desert.",
+          "You leave the city and drive southwest, until the houses stop and the stone hills begin.",
       },
       {
-        title: "Explore the Desert Landscape",
+        title: "Mint Tea",
         description:
-          "Spend time in the Agafay region with opportunities to enjoy panoramic scenery and take photographs.",
+          "You arrive in the desert, drink a Moroccan tea and have time for the first photos.",
       },
       {
-        title: "Camel Experience",
+        title: "Camel Ride",
         description:
-          "Ride through part of the desert landscape by camel. The ride is included.",
+          "You ride slowly over the hills. The people who take care of the camels help you to get on and off. If you booked a quad or a buggy, you do it at this time of the day too.",
       },
       {
-        title: "Sunset & Relaxation",
+        title: "Sunset",
         description:
-          "Relax in the desert surroundings as the light changes across the hills and Atlas Mountain horizon.",
+          "The hills change color and the Atlas Mountains are in front of you. This is the best moment for photos.",
       },
       {
-        title: "Return to Marrakech",
+        title: "Dinner in the Desert",
         description:
-          "Travel back to Marrakech for drop-off at your accommodation or agreed meeting point.",
+          "You have a Moroccan dinner in Agafay. Tell us before if you are vegetarian or cannot eat something.",
+      },
+      {
+        title: "Back to Marrakech",
+        description:
+          "We drive you back to your hotel or riad, or to the nearest place a car can reach.",
       },
     ],
 
     included: [
-      "Hotel pick-up and drop-off",
-      "Transportation from Marrakech",
-      "Agafay Desert visit",
-      "Camel experience",
-      "Local assistance",
-      "Moroccan tea",
-      "Sunset experience",
+      "Pickup and return in Marrakech",
+      "Transport to Agafay and back",
+      "Camel ride",
+      "Moroccan mint tea",
+      "Dinner in the desert",
+      "Time for the sunset and photos",
     ],
 
     excluded: [
+      "Quad or buggy ride (extra)",
       "Personal expenses",
-      "Tips and gratuities",
-      "Optional activities",
-      "Food unless included in the selected package",
-      "Services not mentioned in the included section",
+      "Tips",
+    ],
+
+    guideSections: [
+      {
+        title: "Morning or Evening?",
+        intro:
+          "You can go to Agafay in the morning or in the evening. The camel ride and the drive are the same.",
+        items: [
+          {
+            name: "Evening",
+            text: "The most popular choice. You see the sunset and have dinner in the desert. In summer it is also cooler than the middle of the day.",
+          },
+          {
+            name: "Morning",
+            text: "Quiet, with soft light and clear views of the mountains. It is good for families with small children, or if you have other plans in the evening.",
+          },
+        ],
+      },
+      {
+        title: "Quads and Buggies in Agafay",
+        intro:
+          "You can add a quad or a buggy ride to your trip. It is extra, so tell us when you book and we give you the price.",
+        items: [
+          {
+            name: "Quad",
+            text: "You drive over the stone hills behind a guide. You don't need to have done it before.",
+          },
+          {
+            name: "Buggy",
+            text: "You sit next to each other, with a belt. It is a good choice for two people who want to go together.",
+          },
+          {
+            name: "Children",
+            text: "Tell us how old they are, and we tell you what they can do.",
+          },
+        ],
+      },
+      {
+        title: "Agafay or Merzouga?",
+        intro: "Both are called desert, but they are very different.",
+        items: [
+          {
+            name: "Agafay",
+            text: "Stone hills, about 45 minutes from Marrakech, 4 to 6 hours in total. You sleep in Marrakech.",
+          },
+          {
+            name: "Merzouga",
+            text: "High sand dunes in the Sahara, about 9 to 10 hours by car from Marrakech. You need 2 days or more, with a night in a desert camp.",
+          },
+        ],
+        links: [
+          {
+            label: "3 day desert tour to Merzouga",
+            href: "/tours/3-day-sahara-desert-tour-from-marrakech-to-merzouga",
+          },
+          {
+            label: "All tours from Marrakech",
+            href: "/marrakech-tours",
+          },
+        ],
+      },
+      {
+        title: "What to Wear and Bring",
+        items: [
+          {
+            name: "Clothes",
+            text: "Long trousers are best for the camel ride, with closed shoes.",
+          },
+          {
+            name: "For the evening",
+            text: "Bring a jacket. The desert gets cold after sunset, also in spring and autumn. In winter bring a warm one.",
+          },
+          {
+            name: "For the day",
+            text: "Bring sun cream, sunglasses and a hat or a scarf against the dust.",
+          },
+        ],
+      },
     ],
 
     faq: [
       {
-        question: "Where is the Agafay Desert?",
+        question: "How far is the Agafay Desert from Marrakech?",
         answer:
-          "The Agafay Desert is located outside Marrakech and is known for its rocky, arid landscapes rather than the large sand dunes found in the Sahara.",
+          "About 30 to 40 km. The drive takes about 45 minutes, a little more when there is a lot of traffic.",
       },
       {
-        question: "How long does the Agafay Desert experience last?",
+        question: "How long does the Agafay tour take?",
         answer:
-          "The complete experience lasts 4 to 6 hours, with the drive from Marrakech and back.",
+          "4 to 6 hours in total, with the drive from Marrakech and back.",
       },
       {
-        question: "Is hotel pickup included?",
+        question: "Is dinner included?",
         answer:
-          "Yes. Hotel pick-up and the drive back to Marrakech are always included.",
+          "Yes. A Moroccan dinner in the desert is included in the evening trip. If you go in the morning, ask us about the food when you book.",
       },
       {
-        question: "Is camel riding included in Agafay?",
-        answer:
-          "Yes. The camel ride is always included.",
+        question: "Is the camel ride included?",
+        answer: "Yes. The camel ride is always included.",
       },
       {
-        question: "Is Agafay the same as the Sahara Desert?",
+        question: "Can I ride a quad or a buggy in Agafay?",
         answer:
-          "No. Agafay has a rocky and arid landscape rather than the large sand dune fields associated with destinations such as Merzouga.",
+          "Yes. It is extra. Tell us when you book, and we send you the price and prepare it for you.",
       },
       {
-        question: "What should I bring to Agafay?",
+        question: "Are there sand dunes in Agafay?",
         answer:
-          "Comfortable shoes, sun protection and layered clothing are recommended because temperatures can change between daytime and evening.",
+          "No. Agafay is a stone desert with hills. For high sand dunes, choose a tour of 2 days or more to Merzouga.",
+      },
+      {
+        question: "Can we go in the morning?",
+        answer:
+          "Yes. We pick you up in the morning or in the afternoon for the evening trip. Tell us what you prefer.",
+      },
+      {
+        question: "Is it a private or a shared tour?",
+        answer:
+          "You can choose. In a private tour only your group is in the car. In a shared tour you travel with other guests.",
+      },
+      {
+        question: "Can we sleep in Agafay?",
+        answer:
+          "This tour is a day trip, so you sleep in Marrakech. If you want a night in a desert camp, look at our tours to Merzouga or Zagora.",
+      },
+      {
+        question: "How do I book?",
+        answer:
+          "Send us your date, the number of people and the name of your hotel on WhatsApp. We answer you with the pickup time and the price.",
       },
     ],
   },
