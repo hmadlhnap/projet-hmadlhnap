@@ -1,9 +1,14 @@
 import {
   Camera,
+  Car,
   Castle,
   Fish,
+  Footprints,
+  type LucideIcon,
+  MapPin,
+  Mountain,
+  Ship,
   ShoppingBag,
-  UsersRound,
   UtensilsCrossed,
   Waves,
 } from "lucide-react";
@@ -15,15 +20,24 @@ interface HighlightsDayTripProps {
   highlights: string;
 }
 
-const icons = [
-  Castle,
-  Fish,
-  Waves,
-  ShoppingBag,
-  Camera,
-  UtensilsCrossed,
-  UsersRound,
+/** The first rule that matches the text decides the icon. */
+const ICON_RULES: [RegExp, LucideIcon][] = [
+  [/lunch|dinner|food|cuisine|seafood|fish for/i, UtensilsCrossed],
+  [/private|car and driver|transport|drive /i, Car],
+  [/boat ride/i, Ship],
+  [/fishing|port\b/i, Fish],
+  [/pickup|pick-up/i, MapPin],
+  [/shop|souvenir|argan|market/i, ShoppingBag],
+  [/photo|views? |viewpoint|monkey|macaque/i, Camera],
+  [/waterfall|river|beach|falls/i, Waves],
+  [/walk/i, Footprints],
+  [/village|kasbah|old town|medina|mosque|haddou/i, Castle],
+  [/mountain|atlas|pass\b/i, Mountain],
 ];
+
+function getIcon(text: string): LucideIcon {
+  return ICON_RULES.find(([rule]) => rule.test(text))?.[1] ?? Camera;
+}
 
 export default function HighlightsDayTrip({ title, highlights,}: HighlightsDayTripProps) {
   
@@ -48,7 +62,7 @@ export default function HighlightsDayTrip({ title, highlights,}: HighlightsDayTr
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
           {highlightItems.map((highlight, index) => {
-            const Icon = icons[index] ?? Camera;
+            const Icon = getIcon(highlight);
 
             return (
               <article

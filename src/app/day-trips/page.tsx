@@ -11,24 +11,29 @@ import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
 const TRIP_ROWS: CompareRow[] = [
   {
+    label: "Agafay Desert",
+    href: "/activities/agafay-desert-experience",
+    cells: ["About 45 min", "4 to 6 hours, morning or evening", "Camel ride, sunset and dinner in a stone desert, private or shared"],
+  },
+  {
     label: "Ourika Valley",
     href: "/day-trips/ourika-valley-day-trip-from-marrakech",
     cells: ["1 to 1.5 h", "8:30 to 17:30", "Families and an easy day: river, Berber villages and waterfalls"],
   },
   {
-    label: "Imlil",
+    label: "Atlas Mountains (Imlil)",
     href: "/day-trips/imlil-day-trip-from-marrakech",
-    cells: ["1.5 to 2 h", "From 8:00, back in the evening", "Walking and quiet mountain views in the High Atlas"],
+    cells: ["1.5 to 2 h", "8:00 to 18:00", "Walking and quiet mountain views in the High Atlas"],
   },
   {
     label: "Ouzoud Waterfalls",
     href: "/day-trips/ouzoud-waterfalls-day-trip-from-marrakech",
-    cells: ["2.5 to 3 h", "8:00 to 19:00", "High waterfalls, viewpoints and a small boat ride if you like"],
+    cells: ["About 3 h", "8:00 to 19:00", "High waterfalls, viewpoints and a small boat ride if you like"],
   },
   {
     label: "Essaouira",
     href: "/day-trips/essaouira-day-trip-from-marrakech",
-    cells: ["About 3 h", "8:00 to 19:00", "The sea, fresh fish and a small old town"],
+    cells: ["2.5 to 3 h", "8:00 to 19:00", "The sea, fresh fish and a small old town"],
   },
   {
     label: "Ait Ben Haddou",
@@ -46,7 +51,7 @@ const FAQS = [
   {
     question: "Are the day trips private or shared?",
     answer:
-      "All our day trips are private. You travel only with your own group, in your own vehicle with a driver.",
+      "All our day trips are private. You travel only with your own group, in your own vehicle with a driver. Only the Agafay Desert tour can also be shared, if you prefer that.",
   },
   {
     question: "Where is the pickup?",
@@ -57,6 +62,11 @@ const FAQS = [
     question: "What is included in a day trip from Marrakech?",
     answer:
       "An air-conditioned vehicle, a professional driver, pickup and drop-off in Marrakech, and free time at your destination. The Casablanca trip also includes a local guide. Each page lists the full details.",
+  },
+  {
+    question: "What are the best day trips from Marrakech?",
+    answer:
+      "It depends on what you like. Ourika Valley is the easiest, Imlil is best for the Atlas Mountains, Ouzoud for waterfalls, Essaouira for the sea and Ait Ben Haddou for history. If you have only half a day, go to Agafay.",
   },
   {
     question: "Which day trip is best with children?",
@@ -79,12 +89,12 @@ const FAQS = [
   {
     question: "Can I visit the Sahara Desert in one day?",
     answer:
-      "No. The Merzouga dunes are too far for a day trip, so you need at least 2 days. For a desert landscape close to Marrakech, choose Agafay.",
+      "No. The Merzouga dunes are too far for a day trip, so you need at least 2 days. For a desert landscape close to Marrakech, choose the Agafay Desert, about 45 minutes away.",
   },
 ];
 
 export const metadata: Metadata = {
-  title: "Marrakech Excursions and Private Day Trips",
+  title: "Marrakech Excursions | Private Day Trips from Marrakech",
 
   description:
     "Private Marrakech excursions with your own car and driver: Ourika, Imlil, Ouzoud, Essaouira, Ait Ben Haddou and Casablanca. Compare the hours and choose.",
@@ -123,7 +133,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/day-trips",
     siteName: "Marrakech Package",
-    title: "Marrakech Excursions and Private Day Trips",
+    title: "Marrakech Excursions | Private Day Trips from Marrakech",
     description:"Explore day trips from Marrakech to the Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca.",
     images: [
       {
@@ -135,7 +145,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Marrakech Excursions and Private Day Trips",
+    title: "Marrakech Excursions | Private Day Trips from Marrakech",
     description:
       "Explore the best day trips from Marrakech to Ourika Valley, Ouzoud Waterfalls, Essaouira, Imlil, Ait Ben Haddou and Casablanca.",
     images: ["/images/benhdou.jpeg"],
@@ -168,10 +178,11 @@ export default async function DayTripsPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-4xl text-base leading-7 text-text-secondary">
-            Our Marrakech excursions take you out of the city for one day. You
-            can go to the mountains, the waterfalls, the sea or a famous old
-            village, and you sleep in your own hotel at night. All our day trips
-            are private, so the car and the driver are only for your group.
+            Our day trips from Marrakech take you out of the city and bring you
+            back to your own hotel in the evening. You can go to the Atlas
+            Mountains, the waterfalls, the sea or a famous old village. All
+            these trips are private, so the car and the driver are only for your
+            group.
           </p>
         </div>
 
@@ -245,7 +256,15 @@ export default async function DayTripsPage() {
             >
               tours from Marrakech
             </Link>
-            , from 2 days. If you prefer to stay in the city, take a{" "}
+            , from 2 days. For a desert evening close to the city, choose our{" "}
+            <Link
+              href="/activities/agafay-desert-experience"
+              prefetch={false}
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              Agafay Desert tour from Marrakech
+            </Link>
+            . If you prefer to stay in the city, take a{" "}
             <Link
               href="/activities/marrakech-tour-guide"
               prefetch={false}
