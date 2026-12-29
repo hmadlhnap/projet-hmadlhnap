@@ -1,14 +1,20 @@
 import {
+  BedDouble,
   Camera,
   Car,
   Castle,
   Fish,
   Footprints,
+  Landmark,
   type LucideIcon,
   MapPin,
   Mountain,
   Ship,
   ShoppingBag,
+  Sunrise,
+  Tent,
+  Trees,
+  UsersRound,
   UtensilsCrossed,
   Waves,
 } from "lucide-react";
@@ -20,23 +26,54 @@ interface HighlightsDayTripProps {
   highlights: string;
 }
 
-/** The first rule that matches the text decides the icon. */
+/** Rules are read from top to bottom. An icon is used only once per page if possible. */
 const ICON_RULES: [RegExp, LucideIcon][] = [
-  [/lunch|dinner|food|cuisine|seafood|fish for/i, UtensilsCrossed],
-  [/private|car and driver|transport|drive /i, Car],
+  [/lunch|dinner|food|cuisine|seafood|fish for|cooking/i, UtensilsCrossed],
+  [/camel|camp\b|dune|sahara|desert|merzouga|erg chebbi|sandboard/i, Tent],
+  [/private|car and driver|transport|vehicle|4×4|4x4/i, Car],
   [/boat ride/i, Ship],
   [/fishing|port\b/i, Fish],
   [/pickup|pick-up/i, MapPin],
-  [/shop|souvenir|argan|market/i, ShoppingBag],
-  [/photo|views? |viewpoint|monkey|macaque/i, Camera],
-  [/waterfall|river|beach|falls/i, Waves],
-  [/walk/i, Footprints],
-  [/village|kasbah|old town|medina|mosque|haddou/i, Castle],
+  [/shop|souvenir|argan|market|souk/i, ShoppingBag],
+  [/guide/i, UsersRound],
+  [/sunrise|sunset/i, Sunrise],
+  [/waterfall|river|beach|falls|coast|sea\b/i, Waves],
+  [/mosque|ruins|roman|imperial|historic|medina|palace|capital|old city/i, Landmark],
+  [/village|kasbah|old town|haddou|blue|chefchaouen/i, Castle],
+  [/gorge|walk/i, Footprints],
+  [/forest|cedar|palm|oasis|ziz/i, Trees],
   [/mountain|atlas|pass\b/i, Mountain],
+  [/photo|views? |viewpoint|monkey|macaque/i, Camera],
+  [/night|hotel|riad/i, BedDouble],
+  [/drive|travel|road|route|start/i, Car],
 ];
 
-function getIcon(text: string): LucideIcon {
-  return ICON_RULES.find(([rule]) => rule.test(text))?.[1] ?? Camera;
+const FALLBACK_ICONS: LucideIcon[] = [
+  MapPin,
+  Camera,
+  Landmark,
+  Mountain,
+  Trees,
+  UsersRound,
+  Castle,
+];
+
+function pickIcons(texts: string[]): LucideIcon[] {
+  const used = new Set<LucideIcon>();
+
+  return texts.map((text) => {
+    const matches = ICON_RULES.filter(([rule]) => rule.test(text)).map(
+      ([, icon]) => icon,
+    );
+    const icon =
+      matches.find((candidate) => !used.has(candidate)) ??
+      matches[0] ??
+      FALLBACK_ICONS.find((candidate) => !used.has(candidate)) ??
+      Camera;
+
+    used.add(icon);
+    return icon;
+  });
 }
 
 export default function HighlightsDayTrip({ title, highlights,}: HighlightsDayTripProps) {
@@ -46,6 +83,8 @@ export default function HighlightsDayTrip({ title, highlights,}: HighlightsDayTr
   if (highlightItems.length === 0) {
     return null;
   }
+
+  const highlightIcons = pickIcons(highlightItems);
 
   return (
     <section
@@ -62,7 +101,7 @@ export default function HighlightsDayTrip({ title, highlights,}: HighlightsDayTr
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
           {highlightItems.map((highlight, index) => {
-            const Icon = getIcon(highlight);
+            const Icon = highlightIcons[index];
 
             return (
               <article
