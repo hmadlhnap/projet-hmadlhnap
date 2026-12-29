@@ -1,6 +1,10 @@
 import { MapPin } from "lucide-react";
 
-const MAP_EMBED_URL = "https://maps.google.com/maps?q=31.6337885,-8.0165977&z=16&output=embed";
+/* The number is the Google Business Profile of Marrakech Package.
+ * hl=fr: the English version of Google Maps still shows the old business name. */
+const GOOGLE_PROFILE_ID = "6024314087332841402";
+const MAP_LINK_URL = `https://maps.google.com/maps?cid=${GOOGLE_PROFILE_ID}&hl=fr`;
+const MAP_EMBED_URL = `https://maps.google.com/maps?cid=${GOOGLE_PROFILE_ID}&hl=fr&z=15&output=embed`;
 
 export default function FindUs(): React.JSX.Element {
   return (
@@ -24,13 +28,23 @@ export default function FindUs(): React.JSX.Element {
             Morocco—from the Sahara Desert to Chefchaouen, Fes, Casablanca,
             and beyond.
           </p>
+
+          <a
+            href={MAP_LINK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+          >
+            <MapPin className="h-4 w-4" aria-hidden="true" />
+            See us on Google Maps
+          </a>
         </div>
 
         {/* Map side */}
-        <div className="h-[300px] w-full lg:h-[380px]">
+        <div className="mt-8 h-[300px] w-full lg:mt-0 lg:h-[380px]">
           <iframe
             src={MAP_EMBED_URL}
-            title="Map showing Marrakech, Morocco"
+            title="Marrakech Package on Google Maps"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="h-full w-full border-0"
