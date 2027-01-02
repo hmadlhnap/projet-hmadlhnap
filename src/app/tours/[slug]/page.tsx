@@ -8,6 +8,8 @@ import ItineraryDayTrip from '@/components/sections/day-trips/ItineraryDayTrip';
 import IncludedExcludedDayTrip from '@/components/sections/day-trips/IncludedExcludedDayTrip';
 import PrivateTourPrice from '@/components/sections/tour/PrivateTourPrice';
 import { getPrivateTourPrice, PRICE_GROUP_SIZE } from '@/data/privateTourPrices';
+import PhotoStrip from '@/components/sections/tour/PhotoStrip';
+import { getTourPhotos } from '@/data/tourPhotos';
 import TourFacts from '@/components/sections/tour/TourFacts';
 import DayTripWhatsAppForm from '@/components/sections/day-trips/DayTripWhatsAppForm';
 import OverviewTour from '@/components/sections/tour/OverviewTour';
@@ -149,6 +151,10 @@ async function page({params}: TourPageProps) : Promise<React.JSX.Element> {
         experience={acf.experience}
         accommodation={acf.accommodation}
         departure={acf.departure?.name || "Not specified"}
+      />
+      <PhotoStrip
+        title="What You Will See"
+        photos={getTourPhotos(acf.itinerary)}
       />
       <HighlightsDayTrip
         title={tourdetails.title.rendered}

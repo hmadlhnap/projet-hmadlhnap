@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { BedDouble,Clock3, Compass ,MapPin} from "lucide-react";
 
+import ReviewBadge from "@/components/ui/ReviewBadge";
 import { createWhatsAppUrl } from "@/lib/contact";
 
 
@@ -79,6 +80,8 @@ export default function HeroTour({title,tourBadge,heroDescription,heroImage,dura
           <h1 id="tour-title" className="max-w-4xl text-3xl font-bold leading-tight text-footer-foreground sm:text-4xl lg:text-5xl">
             {title}
           </h1>
+
+          <ReviewBadge />
 
           {/* Description */}
           {heroDescription && (

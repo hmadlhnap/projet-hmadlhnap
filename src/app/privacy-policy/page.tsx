@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MessageCircle } from "lucide-react";
 
 import { createWhatsAppUrl } from "@/lib/contact";
+import { GOOGLE_TAG_IDS } from "@/lib/tracking";
 
 const SITE_URL = "https://marrakechpackage.com";
 const PAGE_URL = `${SITE_URL}/privacy-policy`;
@@ -121,8 +122,22 @@ export default function PrivacyPolicyPage(): React.JSX.Element {
           </Block>
 
           <Block title="Cookies and other services">
+            {GOOGLE_TAG_IDS.length > 0 ? (
+              <p>
+                When you say yes to our cookie question, Google uses cookies to
+                count visits and to show us which of our ads bring visitors. When
+                you say no, we do not load them.
+              </p>
+            ) : (
+              <p>
+                We do not use advertising or visitor-tracking cookies on this
+                website.
+              </p>
+            )}
             <p>
-              We do not use advertising or visitor-tracking cookies on this website.
+              When you come from one of our ads, your WhatsApp message can have a
+              short line like &ldquo;Ref: desert&rdquo;. It tells us which ad you
+              saw. You can delete this line before you send the message.
             </p>
             <p>
               Some pages show a Google map. When a map loads, Google can receive your
@@ -168,7 +183,7 @@ export default function PrivacyPolicyPage(): React.JSX.Element {
           </Block>
 
           <p className="mt-10 border-t border-border pt-4 text-sm text-text-muted">
-            Last updated: 27 December 2026
+            Last updated: 2 January 2027
           </p>
         </div>
       </article>

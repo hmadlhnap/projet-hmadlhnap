@@ -5,6 +5,7 @@ import { CircleDollarSign, MessageCircle, User } from "lucide-react";
 
 import { createWhatsAppUrl } from "@/lib/contact";
 import { formatDate, getToday } from "@/lib/dates";
+import { openWhatsApp } from "@/lib/tracking";
 
 interface DayTripWhatsAppFormProps {
   dayTripTitle: string;
@@ -38,9 +39,7 @@ export default function DayTripWhatsAppForm({dayTripTitle,price,priceLabel,}: Da
       ...(message ? [`Message: ${message}`] : []),
     ].join("\n");
 
-    const whatsappUrl = createWhatsAppUrl(whatsappMessage);
-
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    openWhatsApp(createWhatsAppUrl(whatsappMessage));
   }
 
 

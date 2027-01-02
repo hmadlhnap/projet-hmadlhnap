@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Calendar, Clock, MapPin, Search, User } from "lucide-react";
 
 import { createWhatsAppUrl } from "@/lib/contact";
+import { openWhatsApp } from "@/lib/tracking";
 import { formatDate, getToday } from "@/lib/dates";
 
 const NOT_DECIDED = "Not decided yet";
@@ -43,7 +44,7 @@ export default function SearchBar(): React.JSX.Element {
       `• Number of guests: ${guests}\n\n` +
       `Could you please share availability and pricing? Thank you.`;
 
-    window.open(createWhatsAppUrl(message), "_blank");
+    openWhatsApp(createWhatsAppUrl(message));
   };
 
   return (

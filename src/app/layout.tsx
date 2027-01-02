@@ -5,6 +5,8 @@ import { Toaster } from "sonner";
 
 import Footer from "@/components/Layout/Footer";
 import Header from "@/components/Layout/Header";
+import ContactTracking from "@/components/tracking/ContactTracking";
+import CookieQuestion from "@/components/tracking/CookieQuestion";
 
 const SITE_URL = "https://marrakechpackage.com";
 
@@ -107,6 +109,8 @@ export default function RootLayout({
         <main className="w-full flex-1 bg-background">{children}</main>
         <Footer />
         <Toaster position="top-right" richColors />
+        <ContactTracking />
+        <CookieQuestion />
       </body>
     </html>
   );

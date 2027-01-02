@@ -18,6 +18,7 @@ import TourCard from "@/components/sections/tour/TourCard";
 import { getSharedTours } from "@/lib/tours";
 import { SHARED_TOUR } from "@/lib/tourFacts";
 import FaqList from "@/components/ui/FaqList";
+import WhatsAppBar from "@/components/ui/WhatsAppBar";
 import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
 
@@ -620,6 +621,7 @@ export default async function SharedGroupPage() {
       </section>
 
       <FaqList title="Shared Group Tours: Questions and Answers" faqs={FAQS} />
+      <WhatsAppBar tripTitle="a shared group tour" />
     </section>
   );
 }

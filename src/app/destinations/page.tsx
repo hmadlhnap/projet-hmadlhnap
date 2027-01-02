@@ -6,6 +6,7 @@ import Link from "next/link";
 import BookingSteps from "@/components/ui/BookingSteps";
 import CompareTable, { type CompareRow } from "@/components/ui/CompareTable";
 import FaqList from "@/components/ui/FaqList";
+import WhatsAppBar from "@/components/ui/WhatsAppBar";
 import { PRIVATE_TOUR } from "@/lib/tourFacts";
 import ListPageJsonLd from "@/components/seo/ListPageJsonLd";
 
@@ -275,6 +276,7 @@ export default async function ToursPage() {
       </div>
 
       <FaqList title="Private Morocco Tours: Questions and Answers" faqs={FAQS} />
+      <WhatsAppBar tripTitle="a private Morocco tour" />
     </section>
   );
 }

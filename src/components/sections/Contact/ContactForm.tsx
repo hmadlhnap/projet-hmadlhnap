@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { trackContact } from "@/lib/tracking";
+
 interface ContactFormData {
   fullName: string;
   email: string;
@@ -51,6 +53,7 @@ export default function ContactForm(): React.JSX.Element {
       if (!response.ok || !data.success) {
         throw new Error(data.message || "Unable to send your message.");
       }
+      trackContact("form");
       toast.success("Message sent successfully!", {
         description: "Our travel team will contact you shortly.",
       });

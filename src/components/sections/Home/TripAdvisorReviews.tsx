@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 
+import { TRIPADVISOR } from "@/lib/contact";
+
 type Review = {
   id: number;
   name: string;
@@ -204,7 +206,8 @@ export default function TripAdvisorReviews() {
         {/* Footer */}
         <div className="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="font-body text-[13px] text-text-muted">
-            Guest experiences shared on TripAdvisor
+            {TRIPADVISOR.rating} out of 5 on Tripadvisor, from{" "}
+            {TRIPADVISOR.reviewCount} reviews
           </p>
 
           <a
@@ -213,7 +216,7 @@ export default function TripAdvisorReviews() {
             rel="noopener noreferrer external"
             aria-label="Read our reviews on TripAdvisor (opens in a new tab)"
             className=" inline-flex items-center justify-center gap-2 rounded-full border border-primary px-5 py-2.5 font-body text-[13px] font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground">
-            View All Reviews on TripAdvisor
+            Read All {TRIPADVISOR.reviewCount} Reviews on Tripadvisor
             <ArrowUpRight size={16} />
           </a>
         </div>

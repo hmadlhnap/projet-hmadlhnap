@@ -3,6 +3,7 @@ import Link from "next/link";
 import BookingSteps from "@/components/ui/BookingSteps";
 import CompareTable, { type CompareRow } from "@/components/ui/CompareTable";
 import FaqList from "@/components/ui/FaqList";
+import WhatsAppBar from "@/components/ui/WhatsAppBar";
 import { PRIVATE_TOUR } from "@/lib/tourFacts";
 import TourCard from "@/components/sections/tour/TourCard";
 import { getToursByDepartureAndType } from "@/lib/tours";
@@ -349,6 +350,7 @@ export default async function ToursPage(): Promise<React.JSX.Element> {
 
         <ContactSection />
       </div>
+      <WhatsAppBar tripTitle="a tour from Marrakech" />
     </section>
   );
 }

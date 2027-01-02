@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import ReviewBadge from "@/components/ui/ReviewBadge";
 import SearchBar from "./SearchBar";
 import TrustFeatures from "./TrustFeatures";
 
@@ -34,6 +35,10 @@ export default function HeroSection(): React.JSX.Element {
             <p className="mt-4 text-lg text-center font-bold text-white sm:text-xl">
               Private &amp; Shared Morocco Tours Crafted by Local Experts
             </p>
+
+            <div className="text-center">
+              <ReviewBadge />
+            </div>
 
             <p className="mt-3 max-w-xl text-center text-sm leading-relaxed text-white/80 sm:text-base">
               Your Morocco itinerary, built from scratch by locals who grew up

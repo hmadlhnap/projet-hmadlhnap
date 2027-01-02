@@ -8,7 +8,7 @@ import { getTourSitemapEntries } from "@/lib/tours";
 const SITE_URL = "https://marrakechpackage.com";
 
 /* Change this date when the text of a main page or an activity changes. */
-const PAGES_UPDATED = new Date("2026-12-29");
+const PAGES_UPDATED = new Date("2027-01-02");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const activitySlugs = getActivitySlugs();
